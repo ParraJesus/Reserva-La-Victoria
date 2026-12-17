@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Victoria · Mapa para imprimir</title>
+  <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="assets/estilo.css">
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    html, body { overflow: auto; background: #eceeec; }
+    .hoja {
+      width: 297mm; height: 210mm; margin: 12px auto; background: #fff;
+      display: grid; grid-template-columns: 1fr 78mm; overflow: hidden;
+      box-shadow: 0 6px 30px rgba(0,0,0,.12);
+    }
+    #mapaImp { position: relative; width: 100%; height: 100%; }
+    .lateral { padding: 12mm 10mm 9mm 9mm; display: flex; flex-direction: column; border-left: 1px solid #eef0ee; }
+    .lateral h1 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 30px; margin: 0; letter-spacing: -.01em; }
+    .lateral .sub { margin: 2px 0 7mm; color: #6b756f; font-size: 11px; letter-spacing: .03em; }
+    .lateral ol { list-style: none; padding: 0; margin: 0; font-size: 11.5px; }
+    .lateral li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #f0f2f0; }
+    .lateral li small { color: #8a938d; margin-left: auto; font-size: 10px; }
+    .lateral .num { flex: 0 0 20px; height: 20px; font-size: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .leyenda { margin: 5mm 0 0; font-size: 10px; color: #555; display: grid; gap: 3px; }
+    .leyenda span { display: inline-block; width: 22px; vertical-align: middle; margin-right: 6px; border-top: 3px solid #5fa8c8; }
+    .leyenda .s { border-top: 3px dotted #b0502d; }
+    .qr { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+    .qr #codigo svg { width: 30mm; height: 30mm; display: block; }
+    .qr p { font-size: 11px; margin: 0; line-height: 1.45; }
+    .qr strong { font-size: 13px; display: block; margin-bottom: 2px; }
+    .qr .url { display: block; color: #6b756f; font-size: 9px; word-break: break-all; margin-top: 5px; }
+    .nota { font-size: 9.5px; color: #6b756f; margin-top: 5mm; line-height: 1.45; }
+    .norte { position: absolute; z-index: 500; top: 10mm; left: 10mm; background: #fff; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.15); font: 600 11px Inter; }
+    .herramientas { text-align: center; margin: 14px; font-size: 13px; color: #555; }
+    .herramientas button { border: 0; background: #1f2622; color: #fff; padding: 10px 20px; border-radius: 999px; margin: 0 6px; }
+    .leaflet-control-scale { margin: 0 0 8mm 10mm !important; }
+    @media print {
+      body { background: #fff; }
+      .hoja { margin: 0; box-shadow: none; }
+      .herramientas { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="herramientas">
+    <button onclick="window.print()">Imprimir / guardar PDF</button>
+    Espera a que el mapa cargue por completo. En el diálogo elige “Horizontal”, márgenes “Ninguno” y activa “Gráficos de fondo”.
+  </div>
+
+  <div class="hoja">
+    <div id="mapaImp"><div class="norte">N ↑</div></div>
+    <div class="lateral">
+      <h1>La Victoria</h1>
+      <p class="sub">RESERVA NATURAL · HACIENDA LA JUDÍA · FLORIDABLANCA</p>
+      <ol id="ref"></ol>
+      <div class="leyenda">
+        <div><span></span>Quebrada La Judía</div>
+        <div><span class="s"></span>Sendero (aproximado)</div>
+      </div>
+      <p class="nota">Pide permiso en la casa antes de bajar. Calzado para agua, rocas resbaladizas. Si la quebrada viene crecida, no cruces. Llévate tu basura.</p>
+      <div class="qr">
+        <div id="codigo"></div>
+        <p><strong>Mapa con fotos</strong>Escanea para verlo en tu celular, con tu ubicación en vivo.<span class="url" id="url"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="data/puntos.js"></script>
+  <script src="assets/mapa.js"></script>
+  <script>
+    // Mapa
+    var params = new URLSearchParams(location.search);
+    LaVictoria.crearMapa("mapaImp", { impresion: true, rotulos: true, relleno: [90, 60], capa: params.get("capa") || "relieve" });
+
+    // Lista
+    var ref = document.getElementById("ref");
+    PUNTOS.forEach(function (p, i) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="num" style="--c:' + LaVictoria.COLORES[p.tipo] + '">' + (i + 1) + '</span><span></span><small></small>';
+      li.children[1].textContent = p.nombre;
+      li.children[2].textContent = p.alt ? p.alt.toLocaleString("es-CO") + " m" : "";
+      ref.appendChild(li);
+    });
+
+    // QR: apunta a la página principal del sitio (o a ?url=...)
+    var url = params.get("url") || location.href.replace(/imprimir\.html.*$/, "").split("?")[0].split("#")[0];
+    var qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    document.getElementById("codigo").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    document.getElementById("url").textContent = url.replace(/^https?:\/\//, "");
+  </script>
+</body>
+</html>

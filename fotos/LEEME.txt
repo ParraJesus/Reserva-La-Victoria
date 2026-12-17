@@ -1,0 +1,2 @@
+Pon aquí las fotos de cada lugar (por ejemplo salto-del-mono-1.jpg)
+y enlázalas en data/puntos.js. Usa fotos propias o con permiso de su autor.
