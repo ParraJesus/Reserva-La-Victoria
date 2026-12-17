@@ -2,7 +2,8 @@
 (function () {
   "use strict";
 
-  var COLORES = { cascada: "#1f6f93", pozo: "#1f6f93", lugar: "#2f3a33", acceso: "#5d6a62", cercano: "#4f5a54" };
+  var COLORES = { cascada: "#0a6c8f", pozo: "#0a6c8f", lugar: "#1d3a2c", acceso: "#5a6b62", cercano: "#4f5a54" };
+  var ICONOS = { cascada: "water_drop", pozo: "pool", lugar: "cottage", acceso: "signpost", cercano: "near_me" };
   var TIPOS = { cascada: "Cascada", pozo: "Agua", lugar: "Hacienda", acceso: "Sendero", cercano: "Cerca de la reserva" };
 
   function capasBase() {
@@ -49,18 +50,19 @@
 
   var CLASE_FORMA = { cascada: "f-circulo", pozo: "f-circulo", lugar: "f-cuadro", acceso: "f-hueco", cercano: "f-guion" };
 
+  function ico(nombre, clase) { return '<span class="ico' + (clase ? " " + clase : "") + '" aria-hidden="true">' + nombre + "</span>"; }
+
   function icono(p, n) {
-    var c = COLORES[p.tipo] || "#2f3a33";
+    var c = COLORES[p.tipo] || "#1d3a2c";
     return L.divIcon({
       className: "",
-      html: '<div class="marcador ' + (CLASE_FORMA[p.tipo] || "") + '" style="--c:' + c + '"><span>' + n + "</span></div>",
-      iconSize: [34, 34], iconAnchor: [17, 17]
+      html: '<div class="marcador ' + (CLASE_FORMA[p.tipo] || "") + '" style="--c:' + c + '">' + ico(ICONOS[p.tipo] || "location_on") + "<b>" + n + "</b></div>",
+      iconSize: [40, 40], iconAnchor: [20, 20]
     });
   }
 
   function texto(el, t) { el.textContent = t; return el; }
 
-  // Contenido del cuadro que aparece al pasar el cursor
   function cuadro(p, i) {
     var d = document.createElement("div");
     d.className = "cuadro";
@@ -68,7 +70,8 @@
       var im = document.createElement("img"); im.src = p.fotos[0]; im.alt = ""; d.appendChild(im);
     }
     var t = document.createElement("div"); t.className = "cuadro-tipo"; t.style.color = COLORES[p.tipo];
-    t.textContent = (i + 1) + " · " + (TIPOS[p.tipo] || ""); d.appendChild(t);
+    t.innerHTML = ico(ICONOS[p.tipo]);
+    t.appendChild(document.createTextNode(" " + (i + 1) + " · " + (TIPOS[p.tipo] || ""))); d.appendChild(t);
     d.appendChild(texto(document.createElement("strong"), p.nombre));
     if (p.alt) d.appendChild(texto(document.createElement("span"), p.alt.toLocaleString("es-CO") + " m s. n. m."));
     var desc = (p.descripcion || "").split(". ")[0].replace(/\.$/, "") + ".";
@@ -77,16 +80,18 @@
     return d;
   }
 
+  // Estilo de las líneas según el fondo (sobre satélite necesitan más contraste)
+  var ESTILO_LINEAS = {
+    claro: { quebradaBorde: ["#ffffff", 7, 0.8], quebrada: ["#4aa3c9", 3.5, 0.95], senderoBorde: ["#ffffff", 6, 0.9], sendero: ["#b0502d", 2.8, 1] },
+    satelite: { quebradaBorde: ["#04202c", 6, 0.55], quebrada: ["#8fe0ff", 3.2, 1], senderoBorde: ["#101010", 6, 0.55], sendero: ["#ffe27a", 3, 1] }
+  };
+
   function crearMapa(id, opciones) {
     opciones = opciones || {};
+    var capaInicial = opciones.capa || "satelite";
     var mapa = L.map(id, {
-      zoomControl: !opciones.impresion,
-      attributionControl: true,
-      maxZoom: 20,
-      zoomSnap: 0.25,
-      keyboard: true,
-      scrollWheelZoom: !opciones.impresion,
-      dragging: !opciones.impresion
+      zoomControl: !opciones.impresion, attributionControl: true, maxZoom: 20, zoomSnap: 0.25, keyboard: true,
+      scrollWheelZoom: !opciones.impresion, dragging: !opciones.impresion
     });
     mapa.attributionControl.setPrefix(false);
     mapa.createPane("etiquetas");
@@ -100,22 +105,27 @@
     }
 
     var capas = capasBase();
-    var actual = capas[opciones.capa || "relieve"].addTo(mapa);
+    var actual = capas[capaInicial].addTo(mapa);
 
-    if (window.QUEBRADA) {
-      L.polyline(window.QUEBRADA, { color: "#ffffff", weight: 7, opacity: 0.8, interactive: false }).addTo(mapa);
-      L.polyline(window.QUEBRADA, { color: "#5fa8c8", weight: 3.5, opacity: 0.95, interactive: false }).addTo(mapa);
-    }
+    var lineas = [];
+    function linea(coords, clave) { var l = L.polyline(coords, { interactive: false, lineCap: "round" }).addTo(mapa); lineas.push([l, clave]); return l; }
+    if (window.QUEBRADA) { linea(window.QUEBRADA, "quebradaBorde"); linea(window.QUEBRADA, "quebrada"); }
     (window.SENDEROS || []).forEach(function (s) {
-      L.polyline(s.coords, { color: "#ffffff", weight: 6, opacity: 0.9, interactive: false }).addTo(mapa);
-      L.polyline(s.coords, { color: "#b0502d", weight: 2.6, dashArray: "1 6", lineCap: "round", interactive: false }).addTo(mapa);
+      linea(s.coords, "senderoBorde");
+      var l = linea(s.coords, "sendero"); l.options.punteado = true;
     });
+    function estilar(nombre) {
+      var e = ESTILO_LINEAS[nombre === "satelite" ? "satelite" : "claro"];
+      lineas.forEach(function (x) {
+        var v = e[x[1]];
+        x[0].setStyle({ color: v[0], weight: v[1], opacity: v[2], dashArray: x[0].options.punteado ? "1 7" : null });
+      });
+    }
+    estilar(capaInicial);
 
     var marcadores = {};
     window.PUNTOS.forEach(function (p, i) {
-      var m = L.marker([p.lat, p.lng], {
-        icon: icono(p, i + 1), title: "", alt: "", keyboard: true, riseOnHover: true, zIndexOffset: p.destacar ? 500 : 0
-      }).addTo(mapa);
+      var m = L.marker([p.lat, p.lng], { icon: icono(p, i + 1), title: "", alt: "", keyboard: true, riseOnHover: true, zIndexOffset: p.destacar ? 500 : 0 }).addTo(mapa);
       var el = m.getElement();
       if (el) {
         el.setAttribute("role", "button");
@@ -123,12 +133,13 @@
         el.setAttribute("aria-label", (i + 1) + ", " + p.nombre + ", " + (TIPOS[p.tipo] || "") + ". Pulsa Enter para ver más.");
       }
       if (opciones.rotulos) {
-        if (p.sinRotulo) { marcadores[p.id] = m; return; }
-        var d = p.rotulo || "top";
-        var off = { top: [0, -18], bottom: [0, 18], left: [-18, 0], right: [18, 0] }[d];
-        m.bindTooltip(p.nombre, { direction: d, offset: off, className: "rotulo", permanent: true });
+        if (!p.sinRotulo) {
+          var d = p.rotulo || "top";
+          var off = { top: [0, -22], bottom: [0, 22], left: [-22, 0], right: [22, 0] }[d];
+          m.bindTooltip(p.nombre, { direction: d, offset: off, className: "rotulo", permanent: true });
+        }
       } else {
-        m.bindTooltip(function () { return cuadro(p, i); }, { direction: "top", offset: [0, -20], className: "rotulo rotulo-grande", opacity: 1 });
+        m.bindTooltip(function () { return cuadro(p, i); }, { direction: "top", offset: [0, -24], className: "rotulo rotulo-grande", opacity: 1 });
         if (el) {
           el.addEventListener("focus", function () { m.openTooltip(); });
           el.addEventListener("blur", function () { m.closeTooltip(); });
@@ -145,36 +156,50 @@
 
     return {
       mapa: mapa, marcadores: marcadores, limites: limites,
-      cambiarCapa: function (nombre) { mapa.removeLayer(actual); actual = capas[nombre].addTo(mapa); }
+      cambiarCapa: function (nombre) { mapa.removeLayer(actual); actual = capas[nombre].addTo(mapa); estilar(nombre); }
     };
   }
 
-  window.LaVictoria = { crearMapa: crearMapa, COLORES: COLORES, TIPOS: TIPOS };
+  window.LaVictoria = { crearMapa: crearMapa, COLORES: COLORES, TIPOS: TIPOS, ICONOS: ICONOS, FORMAS: CLASE_FORMA };
 
   // ---------- Interfaz de la página principal ----------
   if (!document.getElementById("ficha")) return;
 
   var $ = function (id) { return document.getElementById(id); };
   var ficha = $("ficha"), menu = $("menu"), btnMenu = $("abrirMenu");
-  var anterior = null; // elemento que tenía el foco antes de abrir la ficha
+  var anterior = null, actualIdx = -1;
   var movil = function () { return window.matchMedia("(max-width: 759px)").matches; };
   var suave = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function abrirMenu() { menu.classList.add("abierto"); btnMenu.setAttribute("aria-expanded", "true"); $("cerrarMenu").focus(); }
   function cerrarMenu(devolver) { menu.classList.remove("abierto"); btnMenu.setAttribute("aria-expanded", "false"); if (devolver) btnMenu.focus(); }
 
+  function marcarActivo(id) {
+    Object.keys(app.marcadores).forEach(function (k) {
+      var e = app.marcadores[k].getElement();
+      if (e) e.classList.toggle("activo", k === id);
+    });
+    document.querySelectorAll("#listaPuntos button").forEach(function (b) {
+      b.classList.toggle("activo", b.dataset.id === id);
+      if (b.dataset.id === id) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+  }
+
   function cerrarFicha(devolverFoco) {
-    ficha.hidden = true;
+    ficha.classList.remove("entra");
+    ficha.hidden = true; actualIdx = -1; marcarActivo(null);
+    ficha.parentNode.classList.remove("con-ficha");
     history.replaceState(null, "", location.pathname);
     if (devolverFoco && anterior && document.body.contains(anterior)) anterior.focus();
   }
 
   function mostrar(p, i, origen) {
-    anterior = origen || document.activeElement;
+    anterior = origen || document.activeElement; actualIdx = i;
     if (movil()) cerrarMenu(false);
     $("pista").hidden = true;
     var tipo = $("fichaTipo");
-    tipo.textContent = (i + 1) + " · " + (TIPOS[p.tipo] || "");
+    tipo.innerHTML = ico(ICONOS[p.tipo]) + "<span></span>";
+    tipo.lastChild.textContent = " " + (i + 1) + " · " + (TIPOS[p.tipo] || "");
     tipo.style.color = COLORES[p.tipo];
     $("fichaNombre").textContent = p.nombre;
     $("fichaMeta").textContent = [p.subtitulo, p.alt ? p.alt.toLocaleString("es-CO") + " m s. n. m." : ""].filter(Boolean).join(" · ");
@@ -198,22 +223,34 @@
       g.className = "galeria" + (p.fotos.length > 1 ? " varias" : "");
     } else {
       g.className = "galeria vacia";
-      g.innerHTML = '<div><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Foto próximamente</span></div>';
+      g.innerHTML = '<div>' + ico("photo_camera") + '<span>Foto próximamente</span></div>';
     }
     ficha.hidden = false;
+    ficha.parentNode.classList.add("con-ficha");
+    ficha.classList.remove("entra"); void ficha.offsetWidth; ficha.classList.add("entra");
+    ficha.scrollTop = 0;
     ficha.focus({ preventScroll: true });
+    marcarActivo(p.id);
 
     var zoom = Math.max(app.mapa.getZoom(), 18.5);
     var destino = L.latLng(p.lat, p.lng);
-    var px = app.mapa.project(destino, zoom).add(movil() ? [0, window.innerHeight * 0.22] : [190, 0]);
-    app.mapa.flyTo(app.mapa.unproject(px, zoom), zoom, { animate: !suave, duration: 0.6 });
+    var px = app.mapa.project(destino, zoom).add(movil() ? [0, window.innerHeight * 0.22] : [200, 0]);
+    app.mapa.flyTo(app.mapa.unproject(px, zoom), zoom, { animate: !suave, duration: 0.8 });
     history.replaceState(null, "", "#" + p.id);
+  }
+
+  function vecino(paso) {
+    var n = window.PUNTOS.length, k = actualIdx;
+    for (var t = 0; t < n; t++) {
+      k = (k + paso + n) % n;
+      if (filtroOk(window.PUNTOS[k])) { mostrar(window.PUNTOS[k], k, anterior); return; }
+    }
   }
 
   function verFoto(src, alt, origen) {
     var v = document.createElement("div");
     v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Foto ampliada de " + alt);
-    v.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar foto ampliada">×</button>';
+    v.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar foto ampliada">' + ico("close") + "</button>";
     v.querySelector("img").src = src; v.querySelector("img").alt = alt;
     function cerrar() { v.remove(); document.removeEventListener("keydown", tecla, true); if (origen) origen.focus(); }
     function tecla(e) { if (e.key === "Escape") { e.stopPropagation(); cerrar(); } }
@@ -223,26 +260,53 @@
     v.querySelector("button").focus();
   }
 
-  var app = crearMapa("mapa", { alClic: mostrar });
+  var app = crearMapa("mapa", { alClic: mostrar, capa: "satelite" });
 
-  // Lista de lugares (botones: se pueden usar con teclado y lector de pantalla)
+  // Entrada suave: empieza un poco más lejos y se acerca
+  if (!suave) {
+    var z0 = app.mapa.getZoom();
+    app.mapa.setZoom(z0 - 1.5, { animate: false });
+    setTimeout(function () { app.mapa.flyTo(app.limites.getCenter(), z0, { duration: 1.8 }); }, 500);
+  }
+
+  // Lista de lugares
   var ol = $("listaPuntos");
   window.PUNTOS.forEach(function (p, i) {
     var li = document.createElement("li");
+    li.style.setProperty("--d", (i * 45) + "ms");
     var b = document.createElement("button");
-    b.type = "button";
-    b.innerHTML = '<span class="num ' + (CLASE_FORMA[p.tipo] || "") + '" style="--c:' + COLORES[p.tipo] + '" aria-hidden="true">' + (i + 1) + '</span><span class="txt"><strong></strong><small></small></span>';
+    b.type = "button"; b.dataset.id = p.id;
+    b.innerHTML = '<span class="burbuja ' + (CLASE_FORMA[p.tipo] || "") + '" style="--c:' + COLORES[p.tipo] + '">' + ico(ICONOS[p.tipo]) + '</span><span class="txt"><strong></strong><small></small></span><span class="n" aria-hidden="true">' + (i + 1) + "</span>";
     b.querySelector("strong").textContent = p.nombre;
     b.querySelector("small").textContent = (TIPOS[p.tipo] || "") + (p.subtitulo && p.subtitulo !== TIPOS[p.tipo] ? " · " + p.subtitulo : "");
     b.addEventListener("click", function () { mostrar(p, i, b); });
     li.appendChild(b); ol.appendChild(li);
   });
 
+  // Filtros
+  var filtro = "todos";
+  var GRUPOS = { cascadas: ["cascada", "pozo"], hacienda: ["lugar", "acceso"], cerca: ["cercano"] };
+  function filtroOk(p) { return filtro === "todos" || GRUPOS[filtro].indexOf(p.tipo) >= 0; }
+  document.querySelectorAll(".filtros button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      filtro = b.dataset.filtro;
+      document.querySelectorAll(".filtros button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      window.PUNTOS.forEach(function (p, i) {
+        var ok = filtroOk(p), m = app.marcadores[p.id];
+        if (ok && !app.mapa.hasLayer(m)) m.addTo(app.mapa);
+        if (!ok && app.mapa.hasLayer(m)) app.mapa.removeLayer(m);
+        ol.children[i].hidden = !ok;
+      });
+      if (actualIdx >= 0 && !filtroOk(window.PUNTOS[actualIdx])) cerrarFicha(false);
+      $("estadoFiltro").textContent = "Mostrando " + window.PUNTOS.filter(filtroOk).length + " lugares.";
+    });
+  });
+
   // Leyenda
   var ley = $("leyenda");
-  [["cascada", "Cascada o poza"], ["lugar", "Casa o cabaña"], ["acceso", "Entrada o cruce de senderos"], ["cercano", "Cercano, fuera de la reserva"]].forEach(function (x) {
+  [["cascada", "Cascada o poza"], ["lugar", "Hacienda o cabaña"], ["acceso", "Entrada o cruce de senderos"], ["cercano", "Cerca, fuera de la reserva"]].forEach(function (x) {
     var li = document.createElement("li");
-    li.innerHTML = '<span class="num ' + CLASE_FORMA[x[0]] + '" style="--c:' + COLORES[x[0]] + '" aria-hidden="true"></span><span></span>';
+    li.innerHTML = '<span class="burbuja chica ' + CLASE_FORMA[x[0]] + '" style="--c:' + COLORES[x[0]] + '">' + ico(ICONOS[x[0]]) + '</span><span></span>';
     li.children[1].textContent = x[1]; ley.appendChild(li);
   });
   [["linea-agua", "Quebrada La Judía"], ["linea-sendero", "Sendero (aproximado)"]].forEach(function (x) {
@@ -257,7 +321,7 @@
     var li = document.createElement("li");
     var a = document.createElement("a");
     a.href = e.url; a.target = "_blank"; a.rel = "noopener";
-    a.innerHTML = '<span></span><span class="sr"> (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    a.innerHTML = '<span></span><span class="sr"> (se abre en una pestaña nueva)</span>' + ico("arrow_outward");
     a.firstChild.textContent = e.nombre;
     li.appendChild(a); en.appendChild(li);
   });
@@ -265,6 +329,8 @@
   btnMenu.addEventListener("click", abrirMenu);
   $("cerrarMenu").addEventListener("click", function () { cerrarMenu(true); });
   $("cerrarFicha").addEventListener("click", function () { cerrarFicha(true); });
+  $("anterior").addEventListener("click", function () { vecino(-1); });
+  $("siguiente").addEventListener("click", function () { vecino(1); });
   app.mapa.on("click", function () { if (!ficha.hidden) cerrarFicha(false); if (movil()) cerrarMenu(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || document.querySelector(".visor")) return;
@@ -272,11 +338,10 @@
     else if (menu.classList.contains("abierto")) cerrarMenu(true);
   });
 
-  // Capas
+  // Fondos
   document.querySelectorAll(".capas button").forEach(function (b) {
     b.addEventListener("click", function () {
-      document.querySelectorAll(".capas button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-      b.setAttribute("aria-pressed", "true");
+      document.querySelectorAll(".capas button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       app.cambiarCapa(b.dataset.capa);
     });
   });
@@ -291,8 +356,8 @@
   app.mapa.on("locationfound", function (e) {
     if (yo) app.mapa.removeLayer(yo);
     yo = L.layerGroup([
-      L.circle(e.latlng, { radius: e.accuracy, color: "#1f6f93", weight: 1, fillOpacity: 0.08, interactive: false }),
-      L.circleMarker(e.latlng, { radius: 8, color: "#fff", weight: 3, fillColor: "#1f6f93", fillOpacity: 1, interactive: false })
+      L.circle(e.latlng, { radius: e.accuracy, color: "#2f7df6", weight: 1, fillOpacity: 0.12, interactive: false }),
+      L.circleMarker(e.latlng, { radius: 8, color: "#fff", weight: 3, fillColor: "#2f7df6", fillOpacity: 1, interactive: false })
     ]).addTo(app.mapa);
     var cerca = null, dmin = Infinity;
     window.PUNTOS.forEach(function (p) { var d = e.latlng.distanceTo([p.lat, p.lng]); if (d < dmin) { dmin = d; cerca = p; } });
@@ -307,5 +372,5 @@
   });
 
   var h = location.hash.slice(1);
-  window.PUNTOS.forEach(function (p, i) { if (p.id === h) setTimeout(function () { mostrar(p, i, null); }, 400); });
+  window.PUNTOS.forEach(function (p, i) { if (p.id === h) setTimeout(function () { mostrar(p, i, null); }, 600); });
 })();
