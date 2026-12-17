@@ -71,7 +71,16 @@
         <nav aria-label="Enlaces de la hacienda"><ul class="enlaces" id="enlaces"></ul></nav>
       </section>
 
-      <p class="creditos">Los senderos son aproximados. Datos: Wikiloc, Google Maps y © colaboradores de OpenStreetMap.</p>
+      <section class="creditos" aria-labelledby="t-creditos">
+        <h2 id="t-creditos">Créditos y derechos</h2>
+        <ul>
+          <li><strong>Fotos:</strong> © Reserva Natural La Victoria, usadas con su autorización, salvo donde se indique otro autor. No se permite reutilizarlas sin permiso de sus autores.</li>
+          <li><strong>Textos y coordenadas:</strong> voluntariado de la Reserva Natural La Victoria. Los senderos y ubicaciones son aproximados (Wikiloc y Google Maps).</li>
+          <li><strong>Mapas base:</strong> © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), © CARTO, imágenes y relieve © Esri y sus proveedores, © OpenTopoMap (CC BY-SA).</li>
+          <li><strong>Íconos y tipografía:</strong> Material Symbols de Google (Apache 2.0) y Atkinson Hyperlegible Next (SIL Open Font License).</li>
+          <li><strong>Redes sociales:</strong> Instagram, Facebook, TikTok, Worldpackers y Wikiloc son marcas de sus dueños. Sus contenidos pertenecen a sus autores.</li>
+        </ul>
+      </section>
     </aside>
 
     <!-- Mapa -->
@@ -94,6 +103,7 @@
       <section class="ficha" id="ficha" role="dialog" aria-labelledby="fichaNombre" aria-modal="false" tabindex="-1" hidden>
         <button class="cerrar" id="cerrarFicha" type="button" aria-label="Cerrar información del lugar"><span class="ico" aria-hidden="true">close</span></button>
         <div class="galeria" id="galeria"></div>
+        <p class="foto-credito" id="fichaCredito"></p>
         <div class="contenido">
           <p class="etiqueta" id="fichaTipo"></p>
           <h2 id="fichaNombre"></h2>

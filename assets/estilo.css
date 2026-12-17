@@ -104,6 +104,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .enlaces a:hover { transform: translateY(-2px); box-shadow: var(--sombra-chica); border-color: #b9c8be; }
 .enlaces .ico { color: var(--suave); }
 .creditos { font-size: 13px; color: var(--suave); margin: 30px 0 0; line-height: 1.55; }
+.creditos h2 { font-size: 14px; }
+.creditos ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.creditos a { color: inherit; }
+.foto-credito { margin: 0; padding: 4px 16px 0; font-size: 12px; color: var(--suave); text-align: right; }
+.foto-credito:empty { display: none; }
 .barra { display: none; }
 
 /* ---------- Controles sobre el mapa ---------- */

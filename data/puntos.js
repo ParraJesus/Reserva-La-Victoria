@@ -9,6 +9,9 @@
   - fotos: rutas a imágenes dentro de la carpeta /fotos. Ejemplo:
       fotos: ["fotos/salto-del-mono-1.jpg", "fotos/salto-del-mono-2.jpg"]
     Si la lista está vacía, el mapa muestra "Foto próximamente".
+    Si una foto es de otra persona, ponla así para darle crédito:
+      fotos: [{ src: "fotos/gallo-1.jpg", autor: "Nombre de quien la tomó" }]
+    Las fotos sin autor se acreditan a window.CREDITO_FOTOS (más abajo).
   - sinRotulo: true oculta la etiqueta en la hoja impresa (el número igual aparece).
   - verificar: true marca los datos que conviene confirmar en sitio.
     Cuando lo confirmes, cámbialo a false (o bórralo).
@@ -22,6 +25,10 @@
 
 /* Clave gratuita de CARTO (restringida a parrajesus.github.io). Bórrala para usar el fondo de Esri. */
 window.CARTO_KEY = "cb1_5ric_1_d72b3328f36d9cbf2c5880b3";
+
+/* Autor que se muestra en las fotos que no indican otro.
+   Uso autorizado por la Reserva Natural La Victoria. */
+window.CREDITO_FOTOS = "Reserva Natural La Victoria";
 
 /* Enlaces de la hacienda. Deja url: "" para ocultar uno.
    Agrega aquí el TikTok cuando tengas la dirección. */

@@ -67,7 +67,7 @@
     var d = document.createElement("div");
     d.className = "cuadro";
     if (p.fotos && p.fotos.length) {
-      var im = document.createElement("img"); im.src = p.fotos[0]; im.alt = ""; d.appendChild(im);
+      var im = document.createElement("img"); im.src = typeof p.fotos[0] === "string" ? p.fotos[0] : p.fotos[0].src; im.alt = ""; d.appendChild(im);
     }
     var t = document.createElement("div"); t.className = "cuadro-tipo"; t.style.color = COLORES[p.tipo];
     t.innerHTML = ico(ICONOS[p.tipo]);
@@ -209,8 +209,12 @@
 
     var g = $("galeria");
     g.innerHTML = "";
+    var autores = [];
     if (p.fotos && p.fotos.length) {
-      p.fotos.forEach(function (src, k) {
+      p.fotos.forEach(function (f, k) {
+        var src = typeof f === "string" ? f : f.src;
+        var autor = (typeof f === "string" ? "" : f.autor) || window.CREDITO_FOTOS || "";
+        if (autor && autores.indexOf(autor) < 0) autores.push(autor);
         var b = document.createElement("button");
         b.type = "button"; b.className = "foto";
         b.setAttribute("aria-label", "Ampliar foto " + (k + 1) + " de " + p.nombre);
@@ -221,9 +225,11 @@
         g.appendChild(b);
       });
       g.className = "galeria" + (p.fotos.length > 1 ? " varias" : "");
+      $("fichaCredito").textContent = autores.length ? (p.fotos.length > 1 ? "Fotos: " : "Foto: ") + autores.join(", ") : "";
     } else {
       g.className = "galeria vacia";
       g.innerHTML = '<div>' + ico("photo_camera") + '<span>Foto próximamente</span></div>';
+      $("fichaCredito").textContent = "";
     }
     ficha.hidden = false;
     ficha.parentNode.classList.add("con-ficha");
