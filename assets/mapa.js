@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var COLORES = { cascada: "#2b7a9e", pozo: "#2b7a9e", lugar: "#2f3a33", acceso: "#7d8a80", cercano: "#9aa5a8" };
+  var COLORES = { cascada: "#1f6f93", pozo: "#1f6f93", lugar: "#2f3a33", acceso: "#5d6a62", cercano: "#4f5a54" };
   var TIPOS = { cascada: "Cascada", pozo: "Agua", lugar: "Hacienda", acceso: "Sendero", cercano: "Cerca de la reserva" };
 
   function capasBase() {
@@ -47,14 +47,34 @@
     };
   }
 
+  var CLASE_FORMA = { cascada: "f-circulo", pozo: "f-circulo", lugar: "f-cuadro", acceso: "f-hueco", cercano: "f-guion" };
+
   function icono(p, n) {
     var c = COLORES[p.tipo] || "#2f3a33";
-    var clase = "marcador marcador-" + p.tipo;
     return L.divIcon({
       className: "",
-      html: '<div class="' + clase + '" style="--c:' + c + '"><span>' + n + "</span></div>",
-      iconSize: [30, 30], iconAnchor: [15, 15]
+      html: '<div class="marcador ' + (CLASE_FORMA[p.tipo] || "") + '" style="--c:' + c + '"><span>' + n + "</span></div>",
+      iconSize: [34, 34], iconAnchor: [17, 17]
     });
+  }
+
+  function texto(el, t) { el.textContent = t; return el; }
+
+  // Contenido del cuadro que aparece al pasar el cursor
+  function cuadro(p, i) {
+    var d = document.createElement("div");
+    d.className = "cuadro";
+    if (p.fotos && p.fotos.length) {
+      var im = document.createElement("img"); im.src = p.fotos[0]; im.alt = ""; d.appendChild(im);
+    }
+    var t = document.createElement("div"); t.className = "cuadro-tipo"; t.style.color = COLORES[p.tipo];
+    t.textContent = (i + 1) + " · " + (TIPOS[p.tipo] || ""); d.appendChild(t);
+    d.appendChild(texto(document.createElement("strong"), p.nombre));
+    if (p.alt) d.appendChild(texto(document.createElement("span"), p.alt.toLocaleString("es-CO") + " m s. n. m."));
+    var desc = (p.descripcion || "").split(". ")[0].replace(/\.$/, "") + ".";
+    d.appendChild(texto(document.createElement("p"), desc));
+    d.appendChild(texto(document.createElement("em"), "Toca para ver más"));
+    return d;
   }
 
   function crearMapa(id, opciones) {
@@ -64,6 +84,7 @@
       attributionControl: true,
       maxZoom: 20,
       zoomSnap: 0.25,
+      keyboard: true,
       scrollWheelZoom: !opciones.impresion,
       dragging: !opciones.impresion
     });
@@ -71,48 +92,60 @@
     mapa.createPane("etiquetas");
     mapa.getPane("etiquetas").style.zIndex = 450;
     mapa.getPane("etiquetas").style.pointerEvents = "none";
-    if (mapa.zoomControl) mapa.zoomControl.setPosition("bottomright");
+    if (mapa.zoomControl) {
+      mapa.zoomControl.setPosition("bottomright");
+      var z = mapa.zoomControl.getContainer();
+      z.querySelector(".leaflet-control-zoom-in").setAttribute("aria-label", "Acercar el mapa");
+      z.querySelector(".leaflet-control-zoom-out").setAttribute("aria-label", "Alejar el mapa");
+    }
 
     var capas = capasBase();
     var actual = capas[opciones.capa || "relieve"].addTo(mapa);
 
-    // Quebrada La Judía
     if (window.QUEBRADA) {
       L.polyline(window.QUEBRADA, { color: "#ffffff", weight: 7, opacity: 0.8, interactive: false }).addTo(mapa);
       L.polyline(window.QUEBRADA, { color: "#5fa8c8", weight: 3.5, opacity: 0.95, interactive: false }).addTo(mapa);
     }
-
-    // Senderos
     (window.SENDEROS || []).forEach(function (s) {
       L.polyline(s.coords, { color: "#ffffff", weight: 6, opacity: 0.9, interactive: false }).addTo(mapa);
       L.polyline(s.coords, { color: "#b0502d", weight: 2.6, dashArray: "1 6", lineCap: "round", interactive: false }).addTo(mapa);
     });
 
-    // Puntos
     var marcadores = {};
     window.PUNTOS.forEach(function (p, i) {
-      var m = L.marker([p.lat, p.lng], { icon: icono(p, i + 1), title: p.nombre, riseOnHover: true, zIndexOffset: p.destacar ? 500 : 0 }).addTo(mapa);
-      var d = (opciones.rotulos && p.rotulo) || "top";
-      var off = { top: [0, -16], bottom: [0, 16], left: [-16, 0], right: [16, 0] }[d];
-      m.bindTooltip(p.nombre, { direction: d, offset: off, className: "rotulo", permanent: !!opciones.rotulos });
-      if (opciones.alClic) m.on("click", function () { opciones.alClic(p, i); });
+      var m = L.marker([p.lat, p.lng], {
+        icon: icono(p, i + 1), title: "", alt: "", keyboard: true, riseOnHover: true, zIndexOffset: p.destacar ? 500 : 0
+      }).addTo(mapa);
+      var el = m.getElement();
+      if (el) {
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("aria-label", (i + 1) + ", " + p.nombre + ", " + (TIPOS[p.tipo] || "") + ". Pulsa Enter para ver más.");
+      }
+      if (opciones.rotulos) {
+        if (p.sinRotulo) { marcadores[p.id] = m; return; }
+        var d = p.rotulo || "top";
+        var off = { top: [0, -18], bottom: [0, 18], left: [-18, 0], right: [18, 0] }[d];
+        m.bindTooltip(p.nombre, { direction: d, offset: off, className: "rotulo", permanent: true });
+      } else {
+        m.bindTooltip(function () { return cuadro(p, i); }, { direction: "top", offset: [0, -20], className: "rotulo rotulo-grande", opacity: 1 });
+        if (el) {
+          el.addEventListener("focus", function () { m.openTooltip(); });
+          el.addEventListener("blur", function () { m.closeTooltip(); });
+        }
+      }
+      if (opciones.alClic) m.on("click", function () { opciones.alClic(p, i, el); });
       marcadores[p.id] = m;
     });
 
-    // Encuadre: la reserva (sin los puntos cercanos)
     var dentro = window.PUNTOS.filter(function (p) { return p.tipo !== "cercano"; });
     var limites = L.latLngBounds(dentro.map(function (p) { return [p.lat, p.lng]; }));
     mapa.fitBounds(limites, { padding: opciones.relleno || [60, 60], maxZoom: 18.5 });
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(mapa);
 
     return {
-      mapa: mapa,
-      marcadores: marcadores,
-      limites: limites,
-      cambiarCapa: function (nombre) {
-        mapa.removeLayer(actual);
-        actual = capas[nombre].addTo(mapa);
-      }
+      mapa: mapa, marcadores: marcadores, limites: limites,
+      cambiarCapa: function (nombre) { mapa.removeLayer(actual); actual = capas[nombre].addTo(mapa); }
     };
   }
 
@@ -122,104 +155,157 @@
   if (!document.getElementById("ficha")) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var ficha = $("ficha"), lista = $("lista");
+  var ficha = $("ficha"), menu = $("menu"), btnMenu = $("abrirMenu");
+  var anterior = null; // elemento que tenía el foco antes de abrir la ficha
+  var movil = function () { return window.matchMedia("(max-width: 759px)").matches; };
+  var suave = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function abrir(panel) { panel.classList.add("abierta"); panel.setAttribute("aria-hidden", "false"); }
-  function cerrar(panel) { panel.classList.remove("abierta"); panel.setAttribute("aria-hidden", "true"); }
+  function abrirMenu() { menu.classList.add("abierto"); btnMenu.setAttribute("aria-expanded", "true"); $("cerrarMenu").focus(); }
+  function cerrarMenu(devolver) { menu.classList.remove("abierto"); btnMenu.setAttribute("aria-expanded", "false"); if (devolver) btnMenu.focus(); }
 
-  function mostrar(p, i) {
-    cerrar(lista);
-    $("fichaTipo").textContent = (i + 1) + " · " + (TIPOS[p.tipo] || "");
-    $("fichaTipo").style.color = COLORES[p.tipo];
+  function cerrarFicha(devolverFoco) {
+    ficha.hidden = true;
+    history.replaceState(null, "", location.pathname);
+    if (devolverFoco && anterior && document.body.contains(anterior)) anterior.focus();
+  }
+
+  function mostrar(p, i, origen) {
+    anterior = origen || document.activeElement;
+    if (movil()) cerrarMenu(false);
+    $("pista").hidden = true;
+    var tipo = $("fichaTipo");
+    tipo.textContent = (i + 1) + " · " + (TIPOS[p.tipo] || "");
+    tipo.style.color = COLORES[p.tipo];
     $("fichaNombre").textContent = p.nombre;
     $("fichaMeta").textContent = [p.subtitulo, p.alt ? p.alt.toLocaleString("es-CO") + " m s. n. m." : ""].filter(Boolean).join(" · ");
     $("fichaTexto").textContent = p.descripcion || "";
+    $("fichaVerificar").hidden = !p.verificar;
     $("fichaRuta").href = "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + p.lat + "," + p.lng;
 
     var g = $("galeria");
     g.innerHTML = "";
     if (p.fotos && p.fotos.length) {
-      p.fotos.forEach(function (src) {
+      p.fotos.forEach(function (src, k) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "foto";
+        b.setAttribute("aria-label", "Ampliar foto " + (k + 1) + " de " + p.nombre);
         var img = document.createElement("img");
         img.src = src; img.alt = p.nombre; img.loading = "lazy";
-        img.addEventListener("click", function () { verFoto(src, p.nombre); });
-        g.appendChild(img);
+        b.appendChild(img);
+        b.addEventListener("click", function () { verFoto(src, p.nombre, b); });
+        g.appendChild(b);
       });
       g.className = "galeria" + (p.fotos.length > 1 ? " varias" : "");
     } else {
       g.className = "galeria vacia";
-      g.innerHTML = '<div><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Foto próximamente</span></div>';
+      g.innerHTML = '<div><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Foto próximamente</span></div>';
     }
-    abrir(ficha);
-    var z = Math.max(app.mapa.getZoom(), 18.5);
+    ficha.hidden = false;
+    ficha.focus({ preventScroll: true });
+
+    var zoom = Math.max(app.mapa.getZoom(), 18.5);
     var destino = L.latLng(p.lat, p.lng);
-    if (window.innerWidth >= 760) {
-      // Desplaza el punto hacia la izquierda para que no quede bajo el panel
-      var px = app.mapa.project(destino, z).add([200, 0]);
-      destino = app.mapa.unproject(px, z);
-    } else {
-      var py = app.mapa.project(destino, z).add([0, window.innerHeight * 0.25]);
-      destino = app.mapa.unproject(py, z);
-    }
-    app.mapa.flyTo(destino, z, { duration: 0.6 });
+    var px = app.mapa.project(destino, zoom).add(movil() ? [0, window.innerHeight * 0.22] : [190, 0]);
+    app.mapa.flyTo(app.mapa.unproject(px, zoom), zoom, { animate: !suave, duration: 0.6 });
     history.replaceState(null, "", "#" + p.id);
   }
 
-  function verFoto(src, alt) {
+  function verFoto(src, alt, origen) {
     var v = document.createElement("div");
-    v.className = "visor";
-    v.innerHTML = '<img alt=""><button aria-label="Cerrar">×</button>';
-    v.querySelector("img").src = src;
-    v.querySelector("img").alt = alt;
-    v.addEventListener("click", function () { v.remove(); });
+    v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Foto ampliada de " + alt);
+    v.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar foto ampliada">×</button>';
+    v.querySelector("img").src = src; v.querySelector("img").alt = alt;
+    function cerrar() { v.remove(); document.removeEventListener("keydown", tecla, true); if (origen) origen.focus(); }
+    function tecla(e) { if (e.key === "Escape") { e.stopPropagation(); cerrar(); } }
+    v.addEventListener("click", cerrar);
+    document.addEventListener("keydown", tecla, true);
     document.body.appendChild(v);
+    v.querySelector("button").focus();
   }
 
   var app = crearMapa("mapa", { alClic: mostrar });
 
-  // Lista
+  // Lista de lugares (botones: se pueden usar con teclado y lector de pantalla)
   var ol = $("listaPuntos");
   window.PUNTOS.forEach(function (p, i) {
     var li = document.createElement("li");
-    li.innerHTML = '<span class="num" style="--c:' + COLORES[p.tipo] + '">' + (i + 1) + "</span><div><strong></strong><small></small></div>";
-    li.querySelector("strong").textContent = p.nombre;
-    li.querySelector("small").textContent = p.subtitulo || "";
-    li.addEventListener("click", function () { mostrar(p, i); });
-    ol.appendChild(li);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="num ' + (CLASE_FORMA[p.tipo] || "") + '" style="--c:' + COLORES[p.tipo] + '" aria-hidden="true">' + (i + 1) + '</span><span class="txt"><strong></strong><small></small></span>';
+    b.querySelector("strong").textContent = p.nombre;
+    b.querySelector("small").textContent = (TIPOS[p.tipo] || "") + (p.subtitulo && p.subtitulo !== TIPOS[p.tipo] ? " · " + p.subtitulo : "");
+    b.addEventListener("click", function () { mostrar(p, i, b); });
+    li.appendChild(b); ol.appendChild(li);
   });
 
-  $("abrirLista").addEventListener("click", function () { cerrar(ficha); abrir(lista); });
-  $("cerrarLista").addEventListener("click", function () { cerrar(lista); });
-  $("cerrarFicha").addEventListener("click", function () { cerrar(ficha); history.replaceState(null, "", location.pathname); });
-  app.mapa.on("click", function () { cerrar(ficha); cerrar(lista); });
+  // Leyenda
+  var ley = $("leyenda");
+  [["cascada", "Cascada o poza"], ["lugar", "Casa o cabaña"], ["acceso", "Entrada o cruce de senderos"], ["cercano", "Cercano, fuera de la reserva"]].forEach(function (x) {
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="num ' + CLASE_FORMA[x[0]] + '" style="--c:' + COLORES[x[0]] + '" aria-hidden="true"></span><span></span>';
+    li.children[1].textContent = x[1]; ley.appendChild(li);
+  });
+  [["linea-agua", "Quebrada La Judía"], ["linea-sendero", "Sendero (aproximado)"]].forEach(function (x) {
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="trazo ' + x[0] + '" aria-hidden="true"></span><span></span>';
+    li.children[1].textContent = x[1]; ley.appendChild(li);
+  });
+
+  // Enlaces
+  var en = $("enlaces");
+  (window.ENLACES || []).filter(function (e) { return e.url; }).forEach(function (e) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span></span><span class="sr"> (se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    a.firstChild.textContent = e.nombre;
+    li.appendChild(a); en.appendChild(li);
+  });
+
+  btnMenu.addEventListener("click", abrirMenu);
+  $("cerrarMenu").addEventListener("click", function () { cerrarMenu(true); });
+  $("cerrarFicha").addEventListener("click", function () { cerrarFicha(true); });
+  app.mapa.on("click", function () { if (!ficha.hidden) cerrarFicha(false); if (movil()) cerrarMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || document.querySelector(".visor")) return;
+    if (!ficha.hidden) cerrarFicha(true);
+    else if (menu.classList.contains("abierto")) cerrarMenu(true);
+  });
 
   // Capas
   document.querySelectorAll(".capas button").forEach(function (b) {
     b.addEventListener("click", function () {
-      document.querySelectorAll(".capas button").forEach(function (x) { x.classList.remove("activa"); });
-      b.classList.add("activa");
+      document.querySelectorAll(".capas button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
       app.cambiarCapa(b.dataset.capa);
-      document.body.classList.toggle("modo-satelite", b.dataset.capa === "satelite");
     });
   });
 
   // Mi ubicación
-  var yo = null;
+  var yo = null, estado = $("estado");
+  function aviso(t) { estado.textContent = t; estado.classList.toggle("visible", !!t); clearTimeout(aviso.t); if (t) aviso.t = setTimeout(function () { estado.classList.remove("visible"); }, 9000); }
   $("miUbicacion").addEventListener("click", function () {
-    app.mapa.locate({ setView: true, maxZoom: 18, enableHighAccuracy: true });
+    aviso("Buscando tu ubicación…");
+    app.mapa.locate({ setView: false, enableHighAccuracy: true, timeout: 15000 });
   });
   app.mapa.on("locationfound", function (e) {
     if (yo) app.mapa.removeLayer(yo);
     yo = L.layerGroup([
-      L.circle(e.latlng, { radius: e.accuracy, color: "#2b7a9e", weight: 1, fillOpacity: 0.08 }),
-      L.circleMarker(e.latlng, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b7a9e", fillOpacity: 1 })
+      L.circle(e.latlng, { radius: e.accuracy, color: "#1f6f93", weight: 1, fillOpacity: 0.08, interactive: false }),
+      L.circleMarker(e.latlng, { radius: 8, color: "#fff", weight: 3, fillColor: "#1f6f93", fillOpacity: 1, interactive: false })
     ]).addTo(app.mapa);
+    var cerca = null, dmin = Infinity;
+    window.PUNTOS.forEach(function (p) { var d = e.latlng.distanceTo([p.lat, p.lng]); if (d < dmin) { dmin = d; cerca = p; } });
+    var lejos = dmin > 3000;
+    app.mapa.fitBounds(lejos ? L.latLngBounds(app.limites.getSouthWest(), app.limites.getNorthEast()).extend(e.latlng) : L.latLngBounds([e.latlng, [cerca.lat, cerca.lng]]), { padding: [80, 80], maxZoom: 18 });
+    aviso(lejos
+      ? "Estás a " + (dmin / 1000).toFixed(1).replace(".", ",") + " km de la reserva."
+      : "Estás a " + Math.round(dmin) + " m de “" + cerca.nombre + "”. Precisión de tu GPS: ±" + Math.round(e.accuracy) + " m.");
   });
   app.mapa.on("locationerror", function () {
-    alert("No pudimos obtener tu ubicación. Revisa que el GPS y el permiso de ubicación estén activos.");
+    aviso("No pudimos obtener tu ubicación. Activa el GPS y da permiso de ubicación al navegador.");
   });
 
-  // Abrir un punto desde la URL (#salto-del-mono)
   var h = location.hash.slice(1);
-  window.PUNTOS.forEach(function (p, i) { if (p.id === h) setTimeout(function () { mostrar(p, i); }, 400); });
+  window.PUNTOS.forEach(function (p, i) { if (p.id === h) setTimeout(function () { mostrar(p, i, null); }, 400); });
 })();

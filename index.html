@@ -14,59 +14,83 @@
   <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
-  <header class="barra">
-    <div>
-      <h1>La Victoria</h1>
-      <p>Reserva Natural · Floridablanca</p>
+  <a class="saltar" href="#listaPuntos">Saltar a la lista de lugares</a>
+
+  <div class="app">
+    <!-- Barra superior (solo celular) -->
+    <div class="barra">
+      <p class="barra-titulo">La Victoria <small>Reserva Natural · Floridablanca</small></p>
+      <button class="btn-primario" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        Lugares
+      </button>
     </div>
-    <button class="boton-lista" id="abrirLista" aria-label="Ver lista de lugares">
-      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-    </button>
-  </header>
 
-  <main id="mapa" aria-label="Mapa"></main>
+    <!-- Menú / lista -->
+    <aside class="menu" id="menu" aria-label="Lugares e información">
+      <div class="menu-cabecera">
+        <div>
+          <h1>La Victoria</h1>
+          <p class="lema">Reserva Natural · Hacienda La Judía<br>Floridablanca, Santander</p>
+        </div>
+        <button class="cerrar solo-movil" id="cerrarMenu" type="button" aria-label="Cerrar lista de lugares">×</button>
+      </div>
 
-  <div class="capas" role="group" aria-label="Tipo de mapa">
-    <button data-capa="relieve" class="activa">Relieve</button>
-    <button data-capa="topo">Topográfico</button>
-    <button data-capa="satelite">Satélite</button>
-  </div>
+      <p class="ayuda">Toca o pasa el cursor sobre un número del mapa para ver qué hay ahí. También puedes elegir un lugar de esta lista.</p>
 
-  <button class="ubicacion" id="miUbicacion" aria-label="Mostrar mi ubicación">
-    <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-  </button>
-
-  <!-- Ficha del lugar -->
-  <aside class="ficha" id="ficha" aria-hidden="true">
-    <button class="cerrar" id="cerrarFicha" aria-label="Cerrar">×</button>
-    <div class="galeria" id="galeria"></div>
-    <div class="contenido">
-      <span class="etiqueta" id="fichaTipo"></span>
-      <h2 id="fichaNombre"></h2>
-      <p class="meta" id="fichaMeta"></p>
-      <p id="fichaTexto"></p>
-      <a class="como-llegar" id="fichaRuta" target="_blank" rel="noopener">Abrir en Google Maps</a>
-    </div>
-  </aside>
-
-  <!-- Lista de lugares -->
-  <aside class="lista" id="lista" aria-hidden="true">
-    <div class="lista-cabecera">
       <h2>Lugares</h2>
-      <button class="cerrar" id="cerrarLista" aria-label="Cerrar">×</button>
-    </div>
-    <ol id="listaPuntos"></ol>
-    <div class="avisos">
-      <h3>Antes de bajar</h3>
-      <ul>
+      <ol id="listaPuntos" class="puntos"></ol>
+
+      <h2>Cómo leer el mapa</h2>
+      <ul class="leyenda" id="leyenda"></ul>
+
+      <h2>Antes de bajar</h2>
+      <ul class="avisos">
         <li>Pide permiso en la casa principal.</li>
-        <li>Usa calzado para agua y tierra; las rocas resbalan.</li>
-        <li>Si la quebrada viene crecida, no cruces.</li>
+        <li>Usa calzado para agua y tierra: las rocas resbalan.</li>
+        <li>Si la quebrada viene crecida, no la cruces.</li>
         <li>Llévate tu basura. No dejes nada más que huellas.</li>
       </ul>
-    </div>
-    <p class="creditos">Senderos aproximados. Datos: Wikiloc, © OpenStreetMap.</p>
-  </aside>
+
+      <h2>La hacienda en internet</h2>
+      <nav aria-label="Enlaces de la hacienda"><ul class="enlaces" id="enlaces"></ul></nav>
+
+      <p class="creditos">Los senderos son aproximados. Datos: Wikiloc y © colaboradores de OpenStreetMap.</p>
+    </aside>
+
+    <!-- Mapa -->
+    <main class="mapa-wrap">
+      <div id="mapa" aria-label="Mapa interactivo. La lista de lugares tiene la misma información."></div>
+
+      <p class="pista" id="pista">Toca un número para ver el lugar</p>
+
+      <div class="capas" role="group" aria-label="Tipo de mapa">
+        <button type="button" data-capa="relieve" aria-pressed="true">Relieve</button>
+        <button type="button" data-capa="topo" aria-pressed="false">Topográfico</button>
+        <button type="button" data-capa="satelite" aria-pressed="false">Satélite</button>
+      </div>
+
+      <button class="ubicacion" id="miUbicacion" type="button" aria-label="Mostrar mi ubicación en el mapa">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      <p class="estado" id="estado" role="status" aria-live="polite"></p>
+
+      <!-- Ficha del lugar -->
+      <section class="ficha" id="ficha" role="dialog" aria-labelledby="fichaNombre" aria-modal="false" tabindex="-1" hidden>
+        <button class="cerrar" id="cerrarFicha" type="button" aria-label="Cerrar información del lugar">×</button>
+        <div class="galeria" id="galeria"></div>
+        <div class="contenido">
+          <p class="etiqueta" id="fichaTipo"></p>
+          <h2 id="fichaNombre"></h2>
+          <p class="meta" id="fichaMeta"></p>
+          <p id="fichaTexto"></p>
+          <p class="verificar" id="fichaVerificar" hidden>Dato por confirmar en sitio.</p>
+          <a class="como-llegar" id="fichaRuta" target="_blank" rel="noopener">Cómo llegar en Google Maps<span class="sr"> (se abre en una pestaña nueva)</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data/puntos.js"></script>

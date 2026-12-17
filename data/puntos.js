@@ -9,6 +9,7 @@
   - fotos: rutas a imágenes dentro de la carpeta /fotos. Ejemplo:
       fotos: ["fotos/salto-del-mono-1.jpg", "fotos/salto-del-mono-2.jpg"]
     Si la lista está vacía, el mapa muestra "Foto próximamente".
+  - sinRotulo: true oculta la etiqueta en la hoja impresa (el número igual aparece).
   - verificar: true marca los datos que conviene confirmar en sitio.
     Cuando lo confirmes, cámbialo a false (o bórralo).
 
@@ -21,41 +22,41 @@
 /* Clave gratuita de CARTO (restringida a parrajesus.github.io). Bórrala para usar el fondo de Esri. */
 window.CARTO_KEY = "cb1_5ric_1_d72b3328f36d9cbf2c5880b3";
 
+/* Enlaces de la hacienda. Deja url: "" para ocultar uno.
+   Agrega aquí el TikTok cuando tengas la dirección. */
+window.ENLACES = [
+  { nombre: "Instagram", url: "https://www.instagram.com/reservanaturallavictoria" },
+  { nombre: "Facebook", url: "https://www.facebook.com/ReservaNaturalLaVictoria/" },
+  { nombre: "TikTok", url: "" },
+  { nombre: "Voluntariado en Worldpackers", url: "https://www.worldpackers.com/locations/reserva-natural-la-victoria" },
+  { nombre: "Ruta en Wikiloc", url: "https://es.wikiloc.com/rutas-senderismo/reserva-natural-la-victoria-91970228" }
+];
+
 window.PUNTOS = [
   {
     id: "casa", rotulo: "right",
-    nombre: "Casa principal",
-    subtitulo: "Hacienda La Judía",
+    nombre: "Hacienda principal",
+    subtitulo: "Casa y punto de encuentro",
     tipo: "lugar",
-    lat: 7.084443, lng: -73.051891, alt: 1582,
+    lat: 7.086547, lng: -73.063392,
     descripcion:
-      "Corazón de la Reserva Natural La Victoria. Punto de llegada, recepción de visitantes y lugar para pedir indicaciones antes de bajar a las cascadas.",
+      "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de caminar hacia la entrada de la reserva y las cascadas, al este.",
     fotos: [],
     verificar: false
   },
   {
-    id: "cabana", rotulo: "left",
-    nombre: "Cabaña",
-    subtitulo: "Hospedaje",
-    tipo: "lugar",
-    lat: 7.083963, lng: -73.052309, alt: 1584,
-    descripcion: "Cabaña de la hacienda, a pocos pasos de la casa principal.",
-    fotos: [],
-    verificar: true
-  },
-  {
-    id: "entrada", rotulo: "bottom",
+    id: "entrada", sinRotulo: true, rotulo: "bottom",
     nombre: "Entrada a la reserva",
     subtitulo: "Inicio del sendero",
     tipo: "acceso",
     lat: 7.08354, lng: -73.052676, alt: 1565,
     descripcion:
-      "Portón de acceso a la reserva. Desde aquí el sendero desciende entre bosque hacia la quebrada La Judía. Por favor pide permiso en la casa antes de entrar.",
+      "Acceso a la zona de cascadas de la reserva. Desde aquí el sendero desciende entre bosque hacia la quebrada La Judía. Pide permiso en la hacienda antes de entrar.",
     fotos: [],
-    verificar: false
+    verificar: true
   },
   {
-    id: "cruce", rotulo: "left",
+    id: "cruce", sinRotulo: true, rotulo: "left",
     nombre: "Cruce de senderos",
     subtitulo: "Bifurcación",
     tipo: "acceso",
@@ -70,11 +71,22 @@ window.PUNTOS = [
     nombre: "Salto del Mono",
     subtitulo: "Cascada",
     tipo: "cascada",
-    lat: 7.080425, lng: -73.05225, alt: 1400,
+    lat: 7.080386, lng: -73.052222, alt: 1400,
     descripcion:
       "La cascada más baja del recorrido, sobre la quebrada La Judía. Rocas resbaladizas: camina con calzado que agarre bien en el agua.",
     fotos: [],
     verificar: false
+  },
+  {
+    id: "gallo", rotulo: "left",
+    nombre: "Cascada El Gallo",
+    subtitulo: "Cascada",
+    tipo: "cascada",
+    lat: 7.080241, lng: -73.054736,
+    descripcion:
+      "Cascada al oeste del Salto del Mono, sobre la misma quebrada, a unos 250 m. Aún falta confirmar en sitio cómo se llega y qué altura tiene.",
+    fotos: [],
+    verificar: true
   },
   {
     id: "adan-eva", rotulo: "top", destacar: true,
@@ -88,7 +100,7 @@ window.PUNTOS = [
     verificar: false
   },
   {
-    id: "pozo", rotulo: "left",
+    id: "pozo", sinRotulo: true, rotulo: "left",
     nombre: "El Pozo",
     subtitulo: "Piscina natural",
     tipo: "pozo",
@@ -99,7 +111,7 @@ window.PUNTOS = [
     verificar: true
   },
   {
-    id: "paraiso", rotulo: "right",
+    id: "paraiso", sinRotulo: true, rotulo: "right",
     nombre: "El Paraíso",
     subtitulo: "Cascada",
     tipo: "cascada",
@@ -125,9 +137,9 @@ window.PUNTOS = [
     nombre: "Cascada La Judía",
     subtitulo: "Fuera de la reserva · 1,4 km",
     tipo: "cercano",
-    lat: 7.091482, lng: -73.056349, alt: 1294,
+    lat: 7.091613, lng: -73.056047, alt: 1294,
     descripcion:
-      "Cascada pública de unos 15 m sobre la vía alterna al Cerro del Santísimo. No forma parte de la reserva, pero queda cerca y se pasa en el camino desde Floridablanca.",
+      "Cascada pública de unos 15 m sobre la vía alterna al Cerro del Santísimo. No forma parte de la reserva, pero queda cerca. El Balneario La Judía está a unos 100 m.",
     fotos: [],
     verificar: false
   }
@@ -137,15 +149,20 @@ window.PUNTOS = [
    Para trazarlo exacto, graba el recorrido con Wikiloc / Strava / OsmAnd,
    exporta el GPX y reemplaza estas coordenadas. */
 window.SENDEROS = [
-  { nombre: "Casa → entrada", aprox: true, coords: [
-    [7.084443, -73.051891], [7.083963, -73.052309], [7.08354, -73.052676]
+  { nombre: "Hacienda → entrada", aprox: true, coords: [
+    [7.086547, -73.063392], [7.084465, -73.062726], [7.083967, -73.061173],
+    [7.084783, -73.058995], [7.084832, -73.057878], [7.084758, -73.05714],
+    [7.082681, -73.05434], [7.084184, -73.0538], [7.08354, -73.052676]
   ]},
   { nombre: "Entrada → cruce", aprox: true, coords: [
     [7.08354, -73.052676], [7.083476, -73.052135], [7.082545, -73.052124],
     [7.082, -73.052072], [7.081161, -73.051875]
   ]},
   { nombre: "Cruce → Salto del Mono", aprox: true, coords: [
-    [7.081161, -73.051875], [7.080425, -73.05225]
+    [7.081161, -73.051875], [7.080386, -73.052222]
+  ]},
+  { nombre: "Salto del Mono → El Gallo", aprox: true, coords: [
+    [7.080386, -73.052222], [7.080241, -73.054736]
   ]},
   { nombre: "Cruce → Adán y Eva / El Paraíso", aprox: true, coords: [
     [7.081161, -73.051875], [7.081212, -73.051158], [7.081322, -73.051002], [7.081155, -73.05096]
