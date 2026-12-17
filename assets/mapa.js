@@ -149,7 +149,7 @@
       marcadores[p.id] = m;
     });
 
-    var dentro = window.PUNTOS.filter(function (p) { return p.tipo !== "cercano"; });
+    var dentro = window.PUNTOS.filter(function (p) { return p.tipo !== "cercano" && !p.lejano; });
     var limites = L.latLngBounds(dentro.map(function (p) { return [p.lat, p.lng]; }));
     mapa.fitBounds(limites, { padding: opciones.relleno || [60, 60], maxZoom: 18.5 });
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(mapa);

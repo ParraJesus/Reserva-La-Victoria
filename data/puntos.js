@@ -12,6 +12,7 @@
   - sinRotulo: true oculta la etiqueta en la hoja impresa (el número igual aparece).
   - verificar: true marca los datos que conviene confirmar en sitio.
     Cuando lo confirmes, cámbialo a false (o bórralo).
+  - lejano: true deja el punto fuera del encuadre inicial del mapa (para que no se aleje el zoom).
 
   Fuentes de las coordenadas: rutas públicas de Wikiloc
   ("Reserva Natural La Victoria", dab1927, 2022, y "Barrio El Carmen – Reserva
@@ -129,6 +130,17 @@ window.PUNTOS = [
     lat: 7.081572, lng: -73.049165, alt: 1457,
     descripcion:
       "Cascada aguas arriba de la quebrada, unos 200 m al este de Adán y Eva. El acceso no está bien documentado: consulta en la casa antes de ir.",
+    fotos: [],
+    verificar: true
+  },
+  {
+    id: "ensueno", lejano: true, rotulo: "right",
+    nombre: "Cascada El Ensueño",
+    subtitulo: "Cascada · al sur de la reserva",
+    tipo: "cascada",
+    lat: 7.024740, lng: -73.039389,
+    descripcion:
+      "Cascada en el extremo sur de la reserva, a unos 7 km de la hacienda principal. Para llegar hay que salir de la zona de las otras cascadas: consulta la ruta con la hacienda antes de ir.",
     fotos: [],
     verificar: true
   },

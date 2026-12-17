@@ -79,7 +79,7 @@
   <script>
     // Mapa
     var params = new URLSearchParams(location.search);
-    LaVictoria.crearMapa("mapaImp", { impresion: true, rotulos: true, relleno: [90, 60], capa: params.get("capa") || "relieve" });
+    var mp = LaVictoria.crearMapa("mapaImp", { impresion: true, rotulos: true, relleno: [90, 60], capa: params.get("capa") || "relieve" });
 
     // Lista
     var ref = document.getElementById("ref");
@@ -87,7 +87,7 @@
       var li = document.createElement("li");
       li.innerHTML = '<span class="burbuja chica ' + LaVictoria.FORMAS[p.tipo] + '" style="--c:' + LaVictoria.COLORES[p.tipo] + '"><span class="ico" aria-hidden="true">' + LaVictoria.ICONOS[p.tipo] + '</span></span><span></span><small></small>';
       li.children[1].textContent = p.nombre; li.children[1].dataset.n = i + 1;
-      li.children[2].textContent = p.alt ? p.alt.toLocaleString("es-CO") + " m" : "";
+      li.children[2].textContent = !mp.mapa.getBounds().contains([p.lat, p.lng]) ? "fuera del mapa" : (p.alt ? p.alt.toLocaleString("es-CO") + " m" : "");
       ref.appendChild(li);
     });
 
