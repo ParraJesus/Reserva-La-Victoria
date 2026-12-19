@@ -8,7 +8,7 @@
      No se descargan teselas por adelantado: los servicios de mapas no lo permiten.
    Cuando cambies archivos del sitio, sube el número de VERSION para que los celulares
    descarguen la versión nueva. */
-var VERSION = "v1";
+var VERSION = "v3";
 var NUCLEO = "lv-nucleo-" + VERSION;
 var MEDIOS = "lv-medios";       // fotos y videos (se conserva entre versiones)
 var TESELAS = "lv-teselas";     // fondo del mapa ya visto

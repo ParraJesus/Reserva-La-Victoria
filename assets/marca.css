@@ -7,6 +7,8 @@
   --ante: "Cormorant Garamond", Georgia, serif;
   --bosque: #068855;
   --bosque-osc: #04603c;
+  --bosque-texto: #067a4c; /* verde de marca un poco más oscuro para textos pequeños sobre marfil (contraste 5:1) */
+  --ease: cubic-bezier(.23, 1, .32, 1); /* salida suave: arranca rápido y frena al final */
   --ocre: #FFBE59;
   --cascada: #3B7CDE;
   --marfil: #FDF7E5;
@@ -39,9 +41,9 @@ body { background: var(--marfil); }
 .menu section { counter-increment: sec; }
 .menu h2, .lema, .etiqueta { font-variant-numeric: lining-nums; }
 .menu h2 {
-  font: 700 15px/1.2 var(--ante); letter-spacing: .18em; color: var(--bosque); display: flex; align-items: center; gap: 12px;
+  font: 700 15px/1.2 var(--ante); letter-spacing: .18em; color: var(--bosque-texto); display: flex; align-items: center; gap: 12px;
 }
-.menu h2::before { content: counter(sec, decimal-leading-zero) " ·"; color: var(--bosque); font: 700 12px/1 var(--fuente); letter-spacing: .12em; white-space: nowrap; }
+.menu h2::before { content: counter(sec, decimal-leading-zero) " ·"; color: var(--bosque-texto); font: 700 12px/1 var(--fuente); letter-spacing: .12em; white-space: nowrap; }
 .menu h2::after { content: ""; flex: 1 0 24px; height: 1.5px; background: var(--ocre); }
 .creditos h2 { font-size: 14px; }
 
@@ -104,3 +106,19 @@ body { background: var(--marfil); }
 .offline-estado:empty { display: none; }
 .offline-nota { margin: 10px 0 0; font-size: 13.5px; color: var(--suave); line-height: 1.5; }
 .sin-red { background: rgba(16, 41, 29, .94); animation: none; }
+
+/* Revisión de diseño: áreas de toque de 44 px, curvas de movimiento y respuesta al tocar */
+.filtros button { min-height: 44px; }
+.leaflet-marker-icon > .marcador { margin: 2px; }
+.filtros button, .puntos button, .capas button, .enlaces a, .navegar button, .como-llegar, .btn-linea, .btn-primario,
+.cerrar, .ubicacion, .marcador { transition-timing-function: var(--ease); }
+.filtros button:active, .puntos button:active, .capas button:active, .enlaces a:active, .navegar button:active,
+.como-llegar:active, .btn-linea:active:not(:disabled), .btn-primario:active, .cerrar:active, .ubicacion:active { transform: scale(.97); }
+.ficha.entra { animation-duration: .32s; animation-timing-function: var(--ease); }
+.puntos li { animation-duration: .35s; animation-timing-function: var(--ease); }
+@media (hover: none) {
+  .puntos button:hover, .enlaces a:hover, .navegar button:hover, .filtros button:hover { border-color: var(--linea); }
+  .puntos button.activo:hover { border-color: var(--bosque); }
+}
+.capas button { transition-property: background, color, transform; }
+.btn-linea, .filtros button { transition: background .2s, border-color .2s, color .2s, transform .15s; transition-timing-function: var(--ease); }

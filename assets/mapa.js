@@ -57,7 +57,7 @@
     return L.divIcon({
       className: "",
       html: '<div class="marcador ' + (CLASE_FORMA[p.tipo] || "") + '" style="--c:' + c + '">' + ico(ICONOS[p.tipo] || "location_on") + "<b>" + n + "</b></div>",
-      iconSize: [40, 40], iconAnchor: [20, 20]
+      iconSize: [44, 44], iconAnchor: [22, 22]
     });
   }
 
@@ -171,8 +171,49 @@
 
     var dentro = window.PUNTOS.filter(function (p) { return p.tipo !== "cercano" && !p.lejano; });
     var limites = L.latLngBounds(dentro.map(function (p) { return [p.lat, p.lng]; }));
-    mapa.fitBounds(limites, { padding: opciones.relleno || [60, 60], maxZoom: 18.5 });
+    // En celular se deja libre la franja derecha de los botones de zoom y ubicación.
+    var ajuste = opciones.relleno ? { padding: opciones.relleno } :
+      window.innerWidth < 760 ? { paddingTopLeft: [40, 140], paddingBottomRight: [84, 110] } : { padding: [60, 60] };
+    ajuste.maxZoom = 18.5;
+    mapa.fitBounds(limites, ajuste);
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(mapa);
+
+    // Marcadores muy juntos (p. ej. Adán y Eva y El Paraíso): con poco zoom se montan.
+    // Se apartan unos píxeles solo en pantalla, sin cambiar sus coordenadas reales;
+    // al acercar el mapa el desplazamiento baja hasta desaparecer.
+    var SEPARACION = 46; // px entre centros
+    function moverTooltip(m) {
+      var t = m.getTooltip && m.getTooltip(), te = t && t.getElement && t.getElement();
+      if (te) te.style.translate = m._desvio ? m._desvio[0] + "px " + m._desvio[1] + "px" : "";
+    }
+    function separar() {
+      var ms = Object.keys(marcadores).map(function (k) { return marcadores[k]; })
+        .filter(function (m) { return mapa.hasLayer(m); });
+      var pos = ms.map(function (m) { return mapa.latLngToLayerPoint(m.getLatLng()); });
+      var d = ms.map(function () { return [0, 0]; });
+      for (var a = 0; a < ms.length; a++) {
+        for (var b = a + 1; b < ms.length; b++) {
+          var dx = pos[b].x - pos[a].x, dy = pos[b].y - pos[a].y, dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist >= SEPARACION) continue;
+          if (dist < 0.5) { dx = 1; dy = 0; dist = 1; }
+          var e = (SEPARACION - dist) / 2;
+          d[a][0] -= dx / dist * e; d[a][1] -= dy / dist * e;
+          d[b][0] += dx / dist * e; d[b][1] += dy / dist * e;
+        }
+      }
+      ms.forEach(function (m, i) {
+        var x = Math.round(d[i][0]), y = Math.round(d[i][1]), el = m.getElement();
+        m._desvio = x || y ? [x, y] : null;
+        if (el) el.style.translate = m._desvio ? x + "px " + y + "px" : "";
+        moverTooltip(m);
+      });
+    }
+    Object.keys(marcadores).forEach(function (k) {
+      var m = marcadores[k];
+      m.on("tooltipopen add", function () { moverTooltip(m); });
+    });
+    mapa.on("zoomend viewreset layeradd layerremove", separar);
+    separar();
 
     return {
       mapa: mapa, marcadores: marcadores, limites: limites,
@@ -304,9 +345,9 @@
 
   // Entrada suave: empieza un poco más lejos y se acerca
   if (!suave) {
-    var z0 = app.mapa.getZoom();
+    var z0 = app.mapa.getZoom(), c0 = app.mapa.getCenter();
     app.mapa.setZoom(z0 - 1.5, { animate: false });
-    setTimeout(function () { app.mapa.flyTo(app.limites.getCenter(), z0, { duration: 1.8 }); }, 500);
+    setTimeout(function () { app.mapa.flyTo(c0, z0, { duration: 1.8 }); }, 500);
   }
 
   // Lista de lugares
