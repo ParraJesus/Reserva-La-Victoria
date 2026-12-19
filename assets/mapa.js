@@ -457,8 +457,8 @@
   // Fotos y videos para usar sin internet. Las fotos las guarda sw.js al instalarse; los videos
   // (unos 16 MB) se guardan en segundo plano apenas el sitio abre con conexión. El botón sirve
   // para ver el progreso o reintentar. Si no hay espacio o algo falla, el sitio sigue igual.
-  // Cambia a true para que los videos también se descarguen solos al abrir el sitio.
-  var VIDEOS_AUTOMATICOS = false;
+  // true: los videos también se descargan solos al abrir el sitio (wifi o datos). false: solo con el botón.
+  var VIDEOS_AUTOMATICOS = true;
   var MEDIOS = [];
   window.PUNTOS.forEach(function (p) { (p.fotos || []).map(fuente).forEach(function (f) { if (MEDIOS.indexOf(f) < 0) MEDIOS.push(f); }); });
   var btnBajar = $("guardarVideos"), bajando = false;

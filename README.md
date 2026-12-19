@@ -58,9 +58,10 @@ servidor ni base de datos, y se publica gratis con GitHub Pages.
 - `sw.js` (service worker) y `manifest.webmanifest` hacen que el mapa se pueda instalar
   ("Agregar a la pantalla de inicio") y que abra sin señal después de abrirlo una vez con
   internet. Se guardan solos: las páginas, los datos, las fotos, Leaflet y las tipografías.
-- Los videos (unos 16 MB) se guardan cuando el visitante toca **Descargar todo, con videos**
-  en el menú, que muestra el progreso. Para que se guarden solos al abrir el sitio, cambia
-  `VIDEOS_AUTOMATICOS` a `true` en `assets/mapa.js`.
+- Los videos (unos 16 MB) también se guardan solos, en segundo plano, apenas el sitio abre con
+  conexión (wifi o datos). En total son unos 25 MB. El botón **Descargar todo para usar sin
+  internet** muestra el progreso o reintenta si algo faltó. Para que los videos se guarden
+  solo con el botón, cambia `VIDEOS_AUTOMATICOS` a `false` en `assets/mapa.js`.
 - Del fondo del mapa (satélite, relieve) solo queda guardado lo que el visitante ya miró
   (hasta 600 teselas). No se descarga por adelantado porque los servicios de mapas no lo permiten.
 - **Descargar sendero (GPX)** arma en el celular un archivo con los senderos, la quebrada y

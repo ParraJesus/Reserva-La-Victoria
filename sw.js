@@ -2,8 +2,8 @@
    - El sitio, los datos, las fotos, Leaflet y las tipografías se guardan solos la primera
      vez que alguien abre el mapa con conexión.
    - Los videos (unos 16 MB) los guarda la página, no la instalación, para no frenarla
-     (ver assets/mapa.js, función guardarTodo): con el botón «Descargar todo» del menú, o solos
-     si VIDEOS_AUTOMATICOS = true.
+     (ver assets/mapa.js, función guardarTodo): solos al abrir el sitio si VIDEOS_AUTOMATICOS = true,
+     o con el botón «Descargar todo» del menú.
    - Del fondo del mapa (satélite, relieve…) solo queda lo que el visitante ya miró.
      No se descargan teselas por adelantado: los servicios de mapas no lo permiten.
    Cuando cambies archivos del sitio, sube el número de VERSION para que los celulares
