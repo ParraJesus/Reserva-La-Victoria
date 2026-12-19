@@ -46,9 +46,9 @@ window.PUNTOS = [
     nombre: "Hacienda principal",
     subtitulo: "Casa y punto de encuentro",
     tipo: "lugar",
-    lat: 7.086547, lng: -73.063392,
+    lat: 7.08396, lng: -73.05234, alt: 1567,
     descripcion:
-      "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de caminar hacia la entrada de la reserva y las cascadas, al este.",
+      "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de bajar a las cascadas. La entrada al sendero queda a unos 50 m al sur.",
     fotos: [],
     verificar: false
   },
@@ -64,6 +64,17 @@ window.PUNTOS = [
     verificar: true
   },
   {
+    id: "glamping", rotulo: "right",
+    nombre: "Glamping",
+    subtitulo: "Hospedaje",
+    tipo: "lugar",
+    lat: 7.08284, lng: -73.05159, alt: 1506,
+    descripcion:
+      "Zona de glamping de la reserva, en el sendero hacia las cascadas. Uso exclusivo para personas con reserva autorizada. No dejes basura ni restos de comida. Es posible que haya más de una cabaña en esta zona.",
+    fotos: [],
+    verificar: true
+  },
+  {
     id: "cruce", sinRotulo: true, rotulo: "left",
     nombre: "Cruce de senderos",
     subtitulo: "Bifurcación",
@@ -75,24 +86,46 @@ window.PUNTOS = [
     verificar: false
   },
   {
+    id: "masajes", rotulo: "right",
+    nombre: "Cascada de los Masajes",
+    subtitulo: "Ubicación estimada",
+    tipo: "cascada",
+    lat: 7.0807, lng: -73.05144,
+    descripcion:
+      "Cascada entre Adán y Eva y el Salto del Mono, en el recorrido quebrada abajo. Su ubicación es una estimación: falta confirmarla con GPS en sitio.",
+    fotos: [],
+    verificar: true
+  },
+  {
     id: "mono", rotulo: "bottom",
     nombre: "Salto del Mono",
     subtitulo: "Cascada",
     tipo: "cascada",
-    lat: 7.080386, lng: -73.052222, alt: 1400,
+    lat: 7.08061, lng: -73.05254, alt: 1367,
     descripcion:
-      "La cascada más baja del recorrido, sobre la quebrada La Judía. Rocas resbaladizas: camina con calzado que agarre bien en el agua.",
+      "Cascada sobre la quebrada La Judía, al final de la bajada desde el cruce. Rocas resbaladizas: camina con calzado que agarre bien en el agua.",
     fotos: [],
     verificar: false
   },
   {
-    id: "gallo", rotulo: "left",
-    nombre: "Cascada El Gallo",
+    id: "monito", rotulo: "left",
+    nombre: "Salto del Monito",
     subtitulo: "Cascada",
     tipo: "cascada",
-    lat: 7.080241, lng: -73.054736,
+    lat: 7.08085, lng: -73.05287, alt: 1371,
     descripcion:
-      "Cascada al oeste del Salto del Mono, sobre la misma quebrada, a unos 250 m. Aún falta confirmar en sitio cómo se llega y qué altura tiene.",
+      "Cascada pocos metros quebrada abajo del Salto del Mono. Rocas resbalosas: ve con precaución.",
+    fotos: [],
+    verificar: false
+  },
+  {
+    id: "suenos", rotulo: "left",
+    nombre: "Cascada de los Sueños",
+    subtitulo: "Ubicación estimada",
+    tipo: "cascada",
+    lat: 7.08076, lng: -73.05366,
+    descripcion:
+      "Cascada quebrada abajo del Salto del Monito, a unos 90 m. Su ubicación es una estimación: falta confirmarla con GPS en sitio.",
     fotos: [],
     verificar: true
   },
@@ -108,17 +141,6 @@ window.PUNTOS = [
     verificar: false
   },
   {
-    id: "pozo", sinRotulo: true, rotulo: "left",
-    nombre: "El Pozo",
-    subtitulo: "Piscina natural",
-    tipo: "pozo",
-    lat: 7.081212, lng: -73.051158, alt: 1440,
-    descripcion:
-      "Poza de agua fría junto a Adán y Eva. Verifica la profundidad antes de entrar y no saltes desde las rocas.",
-    fotos: [],
-    verificar: true
-  },
-  {
     id: "paraiso", sinRotulo: true, rotulo: "right",
     nombre: "El Paraíso",
     subtitulo: "Cascada",
@@ -126,28 +148,6 @@ window.PUNTOS = [
     lat: 7.081155, lng: -73.05096, alt: 1423,
     descripcion:
       "Cascada a muy pocos metros de Adán y Eva, rodeada de vegetación densa.",
-    fotos: [],
-    verificar: false
-  },
-  {
-    id: "alta", rotulo: "right",
-    nombre: "Cascada alta",
-    subtitulo: "Nombre por confirmar",
-    tipo: "cascada",
-    lat: 7.081572, lng: -73.049165, alt: 1457,
-    descripcion:
-      "Cascada aguas arriba de la quebrada, unos 200 m al este de Adán y Eva. El acceso no está bien documentado: consulta en la casa antes de ir.",
-    fotos: [],
-    verificar: true
-  },
-  {
-    id: "judia", rotulo: "top",
-    nombre: "Cascada La Judía",
-    subtitulo: "Fuera de la reserva · 1,4 km",
-    tipo: "cercano",
-    lat: 7.091613, lng: -73.056047, alt: 1294,
-    descripcion:
-      "Cascada pública de unos 15 m sobre la vía alterna al Cerro del Santísimo. No forma parte de la reserva, pero queda cerca. El Balneario La Judía está a unos 100 m.",
     fotos: [],
     verificar: false
   }
@@ -158,10 +158,13 @@ window.PUNTOS = [
    Para trazarlo exacto, graba el recorrido con Wikiloc / Strava / OsmAnd,
    exporta el GPX y reemplaza estas coordenadas. */
 window.SENDEROS = [
-  { nombre: "Hacienda → entrada", aprox: true, coords: [
-    [7.086547, -73.063392], [7.084465, -73.062726], [7.083967, -73.061173],
-    [7.084783, -73.058995], [7.084832, -73.057878], [7.084758, -73.05714],
-    [7.082681, -73.05434], [7.084184, -73.0538], [7.08354, -73.052676]
+  /* GPS de Strava ("Senderismo por la mañana"). */
+  { nombre: "Hacienda → entrada", gps: true, coords: [
+    [7.08396, -73.05234], [7.084165, -73.052171], [7.08414, -73.052127],
+    [7.083902, -73.052303], [7.083972, -73.052403], [7.083978, -73.052475],
+    [7.083801, -73.052451], [7.083704, -73.052476], [7.083687, -73.052434],
+    [7.083741, -73.0526], [7.083723, -73.052618], [7.083615, -73.052538],
+    [7.083477, -73.052543], [7.083489, -73.05263], [7.08354, -73.052676]
   ]},
   /* Trazado real: GPS de Strava ("Senderismo por la tarde"), simplificado a 2,5 m.
      El GPX original está en la carpeta rutas, fuera del repositorio. */
@@ -192,8 +195,8 @@ window.SENDEROS = [
     [7.081031, -73.051118]
   ]},
   /* Trazado real: GPS de Strava ("Senderismo por la mañana"), simplificado a 2,5 m.
-     Baja del cruce hasta el Salto del Mono y sigue unos 40 m quebrada abajo. */
-  { nombre: "Cruce → Salto del Mono", gps: true, coords: [
+     Baja del cruce hasta el Salto del Mono y sigue hasta el Salto del Monito. */
+  { nombre: "Cruce → Salto del Mono → Salto del Monito", gps: true, coords: [
     [7.081161, -73.051875], [7.081141, -73.051898], [7.08113, -73.051868],
     [7.081177, -73.051811], [7.081055, -73.051897], [7.080986, -73.052008],
     [7.081167, -73.052211], [7.081263, -73.052498], [7.08129, -73.05249],
@@ -208,8 +211,8 @@ window.SENDEROS = [
     [7.080878, -73.052799], [7.080867, -73.05272], [7.080945, -73.052781],
     [7.08088, -73.052873], [7.080831, -73.052861], [7.080872, -73.052868]
   ]},
-  { nombre: "Salto del Mono → El Gallo", aprox: true, coords: [
-    [7.080386, -73.052222], [7.080241, -73.054736]
+  { nombre: "Monito → Sueños", aprox: true, coords: [
+    [7.08085, -73.05287], [7.08078, -73.05322], [7.08088, -73.05346], [7.08076, -73.05366]
   ]}
 ];
 

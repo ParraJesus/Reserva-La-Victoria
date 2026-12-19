@@ -294,6 +294,8 @@
   var GRUPOS = { cascadas: ["cascada", "pozo"], hacienda: ["lugar", "acceso"], cerca: ["cercano"] };
   function filtroOk(p) { return filtro === "todos" || GRUPOS[filtro].indexOf(p.tipo) >= 0; }
   document.querySelectorAll(".filtros button").forEach(function (b) {
+    var g = GRUPOS[b.dataset.filtro];
+    if (g && !window.PUNTOS.some(function (p) { return g.indexOf(p.tipo) >= 0; })) b.hidden = true;
     b.addEventListener("click", function () {
       filtro = b.dataset.filtro;
       document.querySelectorAll(".filtros button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
@@ -310,7 +312,7 @@
 
   // Leyenda
   var ley = $("leyenda");
-  [["cascada", "Cascada o poza"], ["lugar", "Hacienda o cabaña"], ["acceso", "Entrada o cruce de senderos"], ["cercano", "Cerca, fuera de la reserva"]].forEach(function (x) {
+  [["cascada", "Cascada o poza"], ["lugar", "Hacienda o cabaña"], ["acceso", "Entrada o cruce de senderos"], ["cercano", "Cerca, fuera de la reserva"]].filter(function (x) { return window.PUNTOS.some(function (p) { return p.tipo === x[0]; }); }).forEach(function (x) {
     var li = document.createElement("li");
     li.innerHTML = '<span class="burbuja chica ' + CLASE_FORMA[x[0]] + '" style="--c:' + COLORES[x[0]] + '">' + ico(ICONOS[x[0]]) + '</span><span></span>';
     li.children[1].textContent = x[1]; ley.appendChild(li);

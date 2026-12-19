@@ -95,6 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .avisos { display: grid; gap: 4px; background: var(--fondo-suave); border-radius: var(--radio); padding: 14px 18px; }
 .avisos li { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; font-size: 15px; line-height: 1.5; }
 .avisos .ico { color: var(--verde); font-size: 20px; margin-top: 1px; }
+.cierre-normas { margin: 12px 0 0; font-style: italic; color: var(--suave); }
 .enlaces { display: grid; gap: 10px; }
 .enlaces a {
   display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 12px 18px;
