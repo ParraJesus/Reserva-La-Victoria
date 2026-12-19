@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var COLORES = { cascada: "#0a6c8f", pozo: "#0a6c8f", lugar: "#1d3a2c", acceso: "#5a6b62", cercano: "#4f5a54" };
+  var COLORES = { cascada: "#3B7CDE", pozo: "#3B7CDE", lugar: "#068855", acceso: "#5a6b62", cercano: "#4f5a54" };
   var ICONOS = { cascada: "water_drop", pozo: "pool", lugar: "cottage", acceso: "signpost", cercano: "near_me" };
   var TIPOS = { cascada: "Cascada", pozo: "Agua", lugar: "Hacienda", acceso: "Sendero", cercano: "Cerca de la reserva" };
 
@@ -103,7 +103,7 @@
   // Estilo de las líneas según el fondo (sobre satélite necesitan más contraste)
   var ESTILO_LINEAS = {
     claro: { quebradaBorde: ["#ffffff", 7, 0.8], quebrada: ["#4aa3c9", 3.5, 0.95], senderoBorde: ["#ffffff", 6, 0.9], sendero: ["#b0502d", 2.8, 1] },
-    satelite: { quebradaBorde: ["#04202c", 6, 0.55], quebrada: ["#8fe0ff", 3.2, 1], senderoBorde: ["#101010", 6, 0.55], sendero: ["#ffe27a", 3, 1] }
+    satelite: { quebradaBorde: ["#04202c", 6, 0.55], quebrada: ["#8fe0ff", 3.2, 1], senderoBorde: ["#101010", 6, 0.55], sendero: ["#FFBE59", 3, 1] }
   };
 
   function crearMapa(id, opciones) {

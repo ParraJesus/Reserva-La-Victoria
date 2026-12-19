@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Reserva Natural La Victoria · Mapa de cascadas</title>
   <meta name="description" content="Mapa de las cascadas y puntos de interés de la Reserva Natural La Victoria, Floridablanca, Santander.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#068855">
   <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=arrow_back,arrow_forward,arrow_outward,close,cottage,delete,directions_walk,info,landscape,menu,my_location,near_me,photo_camera,pool,recycling,satellite_alt,signpost,smoke_free,terrain,tire_repair,warning,water_drop&display=block" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/estilo.css">
+  <link rel="stylesheet" href="assets/marca.css">
 </head>
 <body>
   <a class="saltar" href="#listaPuntos">Saltar a la lista de lugares</a>
@@ -20,7 +21,7 @@
   <div class="app">
     <!-- Barra superior (solo celular) -->
     <div class="barra">
-      <p class="barra-titulo"><img src="assets/icono.svg" alt="" width="28" height="28"><span>La Victoria<small>Reserva Natural · Floridablanca</small></span></p>
+      <p class="barra-titulo"><img src="assets/isotipo-blanco.png" alt="" width="34" height="27"><span>La Victoria<small>Reserva Natural</small></span></p>
       <button class="btn-primario" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu">
         <span class="ico" aria-hidden="true">menu</span> Lugares
       </button>
@@ -29,10 +30,10 @@
     <!-- Menú / lista -->
     <aside class="menu" id="menu" aria-label="Lugares e información">
       <div class="menu-cabecera">
-        <img class="logo" src="assets/icono.svg" alt="" width="52" height="52">
+        <img class="logo-marca" src="assets/logo-blanco.png" alt="Reserva Natural La Victoria" width="660" height="250">
         <div>
           <h1>La Victoria</h1>
-          <p class="lema">Reserva Natural · Floridablanca, Santander</p>
+          <p class="lema">Floridablanca · Santander</p>
         </div>
         <button class="cerrar solo-movil" id="cerrarMenu" type="button" aria-label="Cerrar lista de lugares"><span class="ico" aria-hidden="true">close</span></button>
       </div>
@@ -81,7 +82,8 @@
           <li><strong>Fotos:</strong> © Reserva Natural La Victoria, usadas con su autorización, salvo donde se indique otro autor. No se permite reutilizarlas sin permiso de sus autores.</li>
           <li><strong>Textos y coordenadas:</strong> voluntariado de la Reserva Natural La Victoria. Los senderos y ubicaciones son aproximados (Wikiloc y Google Maps).</li>
           <li><strong>Mapas base:</strong> © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), © CARTO, imágenes y relieve © Esri y sus proveedores, © OpenTopoMap (CC BY-SA).</li>
-          <li><strong>Íconos y tipografía:</strong> Material Symbols de Google (Apache 2.0) y Atkinson Hyperlegible Next (SIL Open Font License).</li>
+          <li><strong>Íconos y tipografía:</strong> Material Symbols de Google (Apache 2.0); Abril Fatface, Cormorant Garamond y Open Sans (SIL Open Font License).</li>
+          <li><strong>Identidad de marca:</strong> logo, colores y tipografías según el manual de marca de la Reserva Natural La Victoria.</li>
           <li><strong>Redes sociales:</strong> Instagram, Facebook, TikTok, Worldpackers y Wikiloc son marcas de sus dueños. Sus contenidos pertenecen a sus autores.</li>
           <li><strong>Contacto:</strong> para pedir que se retire o se corrija algún contenido, escribe a la reserva por su <a href="https://reservalavictoria.wixsite.com/reservalavictoria/app-landing-page" target="_blank" rel="noopener">página web<span class="sr"> (se abre en una pestaña nueva)</span></a>.</li>
         </ul>
