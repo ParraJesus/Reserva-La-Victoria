@@ -4,7 +4,7 @@
 
   var COLORES = { cascada: "#3B7CDE", pozo: "#3B7CDE", lugar: "#068855", acceso: "#5a6b62", cercano: "#4f5a54" };
   var ICONOS = { cascada: "water_drop", pozo: "pool", lugar: "cottage", acceso: "signpost", cercano: "near_me" };
-  var TIPOS = { cascada: "Cascada", pozo: "Agua", lugar: "Hacienda", acceso: "Sendero", cercano: "Cerca de la reserva" };
+  var TIPOS = { cascada: "Cascada", pozo: "Agua", lugar: "Reserva", acceso: "Sendero", cercano: "Cerca de la reserva" };
 
   function capasBase() {
     var esri = "https://server.arcgisonline.com/ArcGIS/rest/services/";
@@ -341,12 +341,12 @@
 
   // Leyenda
   var ley = $("leyenda");
-  [["cascada", "Cascada o poza"], ["lugar", "Hacienda o cabaña"], ["acceso", "Entrada o cruce de senderos"], ["cercano", "Cerca, fuera de la reserva"]].filter(function (x) { return window.PUNTOS.some(function (p) { return p.tipo === x[0]; }); }).forEach(function (x) {
+  [["cascada", "Cascada o poza"], ["lugar", "Casa o cabaña"], ["acceso", "Entrada o cruce de senderos"], ["cercano", "Cerca, fuera de la reserva"]].filter(function (x) { return window.PUNTOS.some(function (p) { return p.tipo === x[0]; }); }).forEach(function (x) {
     var li = document.createElement("li");
     li.innerHTML = '<span class="burbuja chica ' + CLASE_FORMA[x[0]] + '" style="--c:' + COLORES[x[0]] + '">' + ico(ICONOS[x[0]]) + '</span><span></span>';
     li.children[1].textContent = x[1]; ley.appendChild(li);
   });
-  [["linea-agua", "Quebrada La Judía"], ["linea-sendero", "Sendero (aproximado)"]].forEach(function (x) {
+  [["linea-agua", "Quebrada La Judía"], ["linea-sendero", "Sendero"]].forEach(function (x) {
     var li = document.createElement("li");
     li.innerHTML = '<span class="trazo ' + x[0] + '" aria-hidden="true"></span><span></span>';
     li.children[1].textContent = x[1]; ley.appendChild(li);

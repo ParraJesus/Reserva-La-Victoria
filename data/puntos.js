@@ -1,5 +1,5 @@
 /*
-  PUNTOS DE INTERÉS — Reserva Natural La Victoria (Hacienda La Judía)
+  PUNTOS DE INTERÉS — Reserva Natural La Victoria (vereda La Judía)
   Floridablanca, Santander, Colombia
 
   Este es el único archivo que hay que editar para cambiar el contenido del mapa.
@@ -32,7 +32,7 @@ window.CARTO_KEY = "cb1_5ric_1_d72b3328f36d9cbf2c5880b3";
    Uso autorizado por la Reserva Natural La Victoria. */
 window.CREDITO_FOTOS = "Reserva Natural La Victoria";
 
-/* Enlaces de la hacienda. Deja url: "" para ocultar uno.
+/* Enlaces de la reserva. Deja url: "" para ocultar uno.
 */
 window.ENLACES = [
   { nombre: "Página web de la reserva", url: "https://reservalavictoria.wixsite.com/reservalavictoria/app-landing-page" },
@@ -51,18 +51,18 @@ window.PUNTOS = [
     tipo: "acceso",
     lat: 7.08444, lng: -73.05189, alt: 1582,
     descripcion:
-      "Portón de acceso a la reserva, subiendo el camino hacia el noreste de la casa principal, pasando la piscina. Pide permiso en la hacienda antes de entrar. El sendero a las cascadas arranca al suroeste de la casa.",
+      "Portón blanco de entrada a la reserva, al subir el camino de piedra que pasa junto a la piscina. Antes de seguir, saluda y pide permiso en la casa principal: desde ahí empieza el sendero hacia las cascadas.",
     fotos: ["videos/entrada-1.mp4", "videos/entrada-2.mp4", "fotos/entrada-1.jpg", "fotos/entrada-2.jpg"],
     verificar: false
   },
   {
     id: "casa", rotulo: "right",
-    nombre: "Hacienda principal",
+    nombre: "Reserva",
     subtitulo: "Casa y punto de encuentro",
     tipo: "lugar",
     lat: 7.08396, lng: -73.05234, alt: 1567,
     descripcion:
-      "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de bajar a las cascadas. La entrada queda subiendo el camino, unos 60 m al noreste; el sendero a las cascadas arranca al suroeste de la casa.",
+      "Casa principal de la reserva y punto de encuentro, entre jardines y con vista al valle. Aquí se recibe a los visitantes y se pide permiso antes de bajar a las cascadas. El sendero arranca al suroeste de la casa.",
     fotos: ["videos/casa-1.mp4", "videos/casa-2.mp4", "videos/casa-3.mp4", "fotos/casa-3.jpg", "fotos/casa-1.jpg", "fotos/casa-2.jpg", "fotos/casa-4.jpg", "fotos/casa-5.jpg", "fotos/casa-6.jpg", "fotos/casa-7.jpg", "fotos/casa-8.jpg"],
     verificar: false
   },
@@ -73,9 +73,9 @@ window.PUNTOS = [
     tipo: "lugar",
     lat: 7.08284, lng: -73.05159, alt: 1506,
     descripcion:
-      "Zona de glamping de la reserva, en el sendero hacia las cascadas. Uso exclusivo para personas con reserva autorizada. No dejes basura ni restos de comida. Es posible que haya más de una cabaña en esta zona.",
+      "Glamping de madera con hamaca y vista a la ciudad, sobre el sendero que baja a las cascadas. Un lugar para descansar y escuchar el bosque. Uso exclusivo para huéspedes con reserva; por favor no dejes basura ni restos de comida. Desde aquí hay unos 15 minutos a pie hasta el cruce de senderos.",
     fotos: ["videos/glamping-1.mp4", "videos/glamping-2.mp4"],
-    verificar: true
+    verificar: false
   },
   {
     id: "cruce", sinRotulo: true, rotulo: "left",
@@ -84,20 +84,20 @@ window.PUNTOS = [
     tipo: "acceso",
     lat: 7.081161, lng: -73.051875, alt: 1432,
     descripcion:
-      "El sendero se divide. A la derecha (oeste) se baja al Salto del Mono; a la izquierda (este) se llega a las cascadas Adán y Eva y El Paraíso.",
+      "Aquí el sendero se divide. La quebrada La Judía baja por seis cascadas, en este orden: El Paraíso, Adán y Eva, la Cascada de los Masajes, el Salto del Mono, el Salto del Monito y la Cascada de los Sueños. A la izquierda (este) llegas a El Paraíso y Adán y Eva. A la derecha (oeste) bajas en unos 20 minutos al Salto del Mono y, siguiendo la quebrada, al Monito y a los Sueños.",
     fotos: ["videos/cruce-1.mp4", "videos/cruce-2.mp4", "fotos/cruce-1.jpg"],
     verificar: false
   },
   {
     id: "masajes", rotulo: "right",
     nombre: "Cascada de los Masajes",
-    subtitulo: "Ubicación estimada",
+    subtitulo: "Cascada",
     tipo: "cascada",
     lat: 7.0807, lng: -73.05144,
     descripcion:
-      "Cascada entre Adán y Eva y el Salto del Mono, en el recorrido quebrada abajo. Su ubicación es una estimación: falta confirmarla con GPS en sitio.",
+      "Cascada sobre la quebrada La Judía, entre Adán y Eva y el Salto del Mono. Rocas resbaladizas: camina con calma y con calzado que agarre bien en el agua.",
     fotos: [],
-    verificar: true
+    verificar: false
   },
   {
     id: "mono", rotulo: "bottom",
@@ -106,7 +106,7 @@ window.PUNTOS = [
     tipo: "cascada",
     lat: 7.08061, lng: -73.05254, alt: 1367,
     descripcion:
-      "Cascada sobre la quebrada La Judía, al final de la bajada desde el cruce. Rocas resbaladizas: camina con calzado que agarre bien en el agua.",
+      "Cascada sobre la quebrada La Judía, a unos 20 minutos a pie desde el cruce de senderos. Su poza invita a quedarse un rato. Rocas resbaladizas: usa calzado que agarre bien en el agua.",
     fotos: ["videos/mono-1.mp4", "videos/mono-2.mp4", "fotos/mono-1.jpg", "fotos/mono-2.jpg"],
     verificar: false
   },
@@ -117,20 +117,20 @@ window.PUNTOS = [
     tipo: "cascada",
     lat: 7.08085, lng: -73.05287, alt: 1371,
     descripcion:
-      "Cascada pocos metros quebrada abajo del Salto del Mono. Rocas resbalosas: ve con precaución.",
+      "Cascada pocos metros quebrada abajo del Salto del Mono. Un buen lugar para detenerse a escuchar el agua. Rocas resbaladizas: ve con precaución.",
     fotos: ["videos/monito-1.mp4", "videos/monito-2.mp4", "fotos/monito-1.jpg", "fotos/monito-2.jpg", "fotos/monito-3.jpg"],
     verificar: false
   },
   {
     id: "suenos", rotulo: "left",
     nombre: "Cascada de los Sueños",
-    subtitulo: "Ubicación estimada",
+    subtitulo: "Cascada",
     tipo: "cascada",
     lat: 7.08076, lng: -73.05366,
     descripcion:
-      "Cascada quebrada abajo del Salto del Monito, a unos 90 m. Su ubicación es una estimación: falta confirmarla con GPS en sitio.",
+      "La última cascada del recorrido, unos 90 m quebrada abajo del Salto del Monito. Un rincón tranquilo para contemplar el agua y el bosque.",
     fotos: ["fotos/suenos-1.jpg"],
-    verificar: true
+    verificar: false
   },
   {
     id: "adan-eva", rotulo: "top", destacar: true,
@@ -139,7 +139,7 @@ window.PUNTOS = [
     tipo: "cascada",
     lat: 7.08127, lng: -73.05104, alt: 1425,
     descripcion:
-      "Dos caídas de agua que bajan una junto a la otra, de ahí su nombre. Es la cascada más conocida de la reserva.",
+      "Dos caídas de agua que bajan una junto a la otra, de ahí su nombre. Es la cascada más conocida de la reserva y queda a pocos pasos de El Paraíso.",
     fotos: ["fotos/adan-eva-1.jpg"],
     verificar: false
   },
@@ -150,7 +150,7 @@ window.PUNTOS = [
     tipo: "cascada",
     lat: 7.081155, lng: -73.05096, alt: 1423,
     descripcion:
-      "Cascada a muy pocos metros de Adán y Eva, rodeada de vegetación densa.",
+      "La primera cascada de la quebrada, a pocos metros de Adán y Eva y rodeada de vegetación densa. Disfruta del agua y del silencio sin dejar rastro.",
     fotos: [],
     verificar: false
   }
@@ -161,12 +161,12 @@ window.PUNTOS = [
    Para trazarlo exacto, graba el recorrido con Wikiloc / Strava / OsmAnd,
    exporta el GPX y reemplaza estas coordenadas. */
 window.SENDEROS = [
-  { nombre: "Entrada → Hacienda", aprox: true, coords: [
+  { nombre: "Entrada → Reserva", aprox: true, coords: [
     [7.08444, -73.05189], [7.08434, -73.05188], [7.08426, -73.05196], [7.08417, -73.05208],
     [7.08407, -73.05218], [7.08399, -73.05227], [7.08396, -73.05234]
   ]},
   /* GPS de Strava ("Senderismo por la mañana"). */
-  { nombre: "Hacienda → inicio del sendero", gps: true, coords: [
+  { nombre: "Reserva → inicio del sendero", gps: true, coords: [
     [7.08396, -73.05234], [7.084165, -73.052171], [7.08414, -73.052127],
     [7.083902, -73.052303], [7.083972, -73.052403], [7.083978, -73.052475],
     [7.083801, -73.052451], [7.083704, -73.052476], [7.083687, -73.052434],

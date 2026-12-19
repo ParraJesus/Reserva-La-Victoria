@@ -1,7 +1,7 @@
 # Mapa de la Reserva Natural La Victoria
 
 Mapa web de las cascadas y puntos de interés de la Reserva Natural La Victoria
-(Hacienda La Judía), Floridablanca, Santander. Es un sitio estático: no necesita
+(vereda La Judía), Floridablanca, Santander. Es un sitio estático: no necesita
 servidor ni base de datos, y se publica gratis con GitHub Pages.
 
 ## Archivos
