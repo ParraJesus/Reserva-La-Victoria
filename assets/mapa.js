@@ -182,6 +182,11 @@
 
   window.LaVictoria = { crearMapa: crearMapa, COLORES: COLORES, TIPOS: TIPOS, ICONOS: ICONOS, FORMAS: CLASE_FORMA };
 
+  // Sin internet: registra el service worker (sw.js), solo en https o en el computador local.
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+
   // ---------- Interfaz de la página principal ----------
   if (!document.getElementById("ficha")) return;
 
@@ -407,6 +412,92 @@
   app.mapa.on("locationerror", function () {
     aviso("No pudimos obtener tu ubicación. Activa el GPS y da permiso de ubicación al navegador.");
   });
+
+  // ---------- Usar sin internet ----------
+  var estadoOff = $("estadoOffline");
+  function avisoOff(t) { estadoOff.textContent = t; }
+
+  // Aviso de «Sin conexión» sobre el mapa.
+  function red() {
+    var sin = !navigator.onLine;
+    $("sinRed").hidden = !sin;
+    $("pista").hidden = sin;
+  }
+  window.addEventListener("online", red);
+  window.addEventListener("offline", red);
+  red();
+
+  // Archivo GPX con los senderos, la quebrada y los lugares, armado en el celular.
+  function xml(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function armarGpx() {
+    var g = ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<gpx version="1.1" creator="Mapa Reserva Natural La Victoria" xmlns="http://www.topografix.com/GPX/1/1">',
+      "<metadata><name>Reserva Natural La Victoria</name><desc>Senderos y cascadas de la reserva. Floridablanca, Santander.</desc></metadata>"];
+    window.PUNTOS.forEach(function (p, i) {
+      g.push('<wpt lat="' + p.lat + '" lon="' + p.lng + '">' + (p.alt ? "<ele>" + p.alt + "</ele>" : "") +
+        "<name>" + xml((i + 1) + ". " + p.nombre) + "</name><desc>" + xml(p.descripcion || "") + "</desc><type>" + xml(TIPOS[p.tipo] || "") + "</type></wpt>");
+    });
+    function traza(nombre, coords) {
+      g.push("<trk><name>" + xml(nombre) + "</name><trkseg>" + coords.map(function (c) { return '<trkpt lat="' + c[0] + '" lon="' + c[1] + '"/>'; }).join("") + "</trkseg></trk>");
+    }
+    (window.SENDEROS || []).forEach(function (s) { traza("Sendero: " + s.nombre, s.coords); });
+    if (window.QUEBRADA) traza("Quebrada La Judía", window.QUEBRADA);
+    g.push("</gpx>");
+    return g.join("\n");
+  }
+  $("bajarGpx").addEventListener("click", function () {
+    var url = URL.createObjectURL(new Blob([armarGpx()], { type: "application/gpx+xml" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = "reserva-la-victoria.gpx";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    avisoOff("Listo: se descargó reserva-la-victoria.gpx. Ábrelo con Organic Maps, OsmAnd o Wikiloc.");
+  });
+
+  // Fotos y videos para usar sin internet. Las fotos las guarda sw.js al instalarse; los videos
+  // (unos 16 MB) se guardan en segundo plano apenas el sitio abre con conexión. El botón sirve
+  // para ver el progreso o reintentar. Si no hay espacio o algo falla, el sitio sigue igual.
+  // Cambia a true para que los videos también se descarguen solos al abrir el sitio.
+  var VIDEOS_AUTOMATICOS = false;
+  var MEDIOS = [];
+  window.PUNTOS.forEach(function (p) { (p.fotos || []).map(fuente).forEach(function (f) { if (MEDIOS.indexOf(f) < 0) MEDIOS.push(f); }); });
+  var btnBajar = $("guardarVideos"), bajando = false;
+  function listo() {
+    btnBajar.disabled = true;
+    btnBajar.innerHTML = ico("check_circle") + "<span>Todo guardado para usar sin internet</span>";
+  }
+  function guardarTodo(conAviso) {
+    if (bajando || !("caches" in window)) return;
+    if (!navigator.onLine) { if (conAviso) avisoOff("Necesitas conexión para descargar."); return; }
+    bajando = true; btnBajar.disabled = true;
+    caches.open("lv-medios").then(function (c) {
+      var hechos = 0, fallos = 0;
+      return MEDIOS.reduce(function (cadena, v) {
+        return cadena.then(function () {
+          return c.match(v).then(function (ya) {
+            return ya || fetch(v).then(function (r) { if (!r.ok || r.status !== 200) throw 0; return c.put(v, r); });
+          }).catch(function () { fallos++; }).then(function () {
+            hechos++;
+            if (conAviso) avisoOff("Descargando fotos y videos: " + hechos + " de " + MEDIOS.length + "…");
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        bajando = false;
+        if (fallos) { btnBajar.disabled = false; if (conAviso) avisoOff("Faltaron " + fallos + " archivos. Revisa la conexión y vuelve a tocar el botón."); }
+        else { listo(); if (conAviso) avisoOff("Listo: el mapa, las fotos y los videos quedaron guardados en este celular."); }
+      });
+    }).catch(function () { bajando = false; btnBajar.disabled = false; if (conAviso) avisoOff("Este navegador no permitió guardar los archivos."); });
+  }
+  if ("caches" in window && "serviceWorker" in navigator && MEDIOS.length) {
+    btnBajar.hidden = false;
+    caches.open("lv-medios").then(function (c) {
+      return Promise.all(MEDIOS.map(function (v) { return c.match(v); }));
+    }).then(function (r) {
+      if (r.every(Boolean)) listo();
+      else if (VIDEOS_AUTOMATICOS) navigator.serviceWorker.ready.then(function () { setTimeout(function () { guardarTodo(false); }, 3000); });
+    }).catch(function () {});
+  }
+  btnBajar.addEventListener("click", function () { guardarTodo(true); });
 
   var h = location.hash.slice(1);
   window.PUNTOS.forEach(function (p, i) { if (p.id === h) setTimeout(function () { mostrar(p, i, null); }, 600); });

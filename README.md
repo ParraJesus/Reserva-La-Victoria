@@ -24,19 +24,19 @@ servidor ni base de datos, y se publica gratis con GitHub Pages.
 
 ## Publicar en GitHub Pages
 
-1. Crea un repositorio público en GitHub llamado `hacienda-la-victoria`.
+1. Crea un repositorio público en GitHub llamado `Reserva-La-Victoria`.
 2. Sube todo el contenido de esta carpeta (botón *Add file → Upload files*).
 3. En el repositorio: *Settings → Pages → Source: Deploy from a branch → main / (root)*.
 4. En un par de minutos el mapa queda en
-   `https://parrajesus.github.io/hacienda-la-victoria/`
+   `https://parrajesus.github.io/Reserva-La-Victoria/`
 
 ## QR e impresión
 
-- Abre `https://parrajesus.github.io/hacienda-la-victoria/imprimir.html`, espera a que
+- Abre `https://parrajesus.github.io/Reserva-La-Victoria/imprimir.html`, espera a que
   cargue el mapa y pulsa **Imprimir / guardar PDF**. El QR de esa hoja se genera
   solo con la dirección real del sitio.
 - `assets/qr.png` y `assets/qr.svg` son el QR suelto (para un letrero o un sticker),
-  hecho para `https://parrajesus.github.io/hacienda-la-victoria/`. Si el repositorio
+  hecho para `https://parrajesus.github.io/Reserva-La-Victoria/`. Si el repositorio
   tiene otro nombre, hay que regenerarlo.
 - Para otro fondo en la hoja impresa: `imprimir.html?capa=topo` o `?capa=satelite`.
 
@@ -52,3 +52,19 @@ servidor ni base de datos, y se publica gratis con GitHub Pages.
 - Los senderos dibujados son **aproximados**. Para trazarlos exactos, graba el
   recorrido con el GPS del celular (Wikiloc, OsmAnd o Strava) y reemplaza las
   coordenadas de `SENDEROS` en `data/puntos.js`.
+
+## Usar sin internet
+
+- `sw.js` (service worker) y `manifest.webmanifest` hacen que el mapa se pueda instalar
+  ("Agregar a la pantalla de inicio") y que abra sin señal después de abrirlo una vez con
+  internet. Se guardan solos: las páginas, los datos, las fotos, Leaflet y las tipografías.
+- Los videos (unos 16 MB) se guardan cuando el visitante toca **Descargar todo, con videos**
+  en el menú, que muestra el progreso. Para que se guarden solos al abrir el sitio, cambia
+  `VIDEOS_AUTOMATICOS` a `true` en `assets/mapa.js`.
+- Del fondo del mapa (satélite, relieve) solo queda guardado lo que el visitante ya miró
+  (hasta 600 teselas). No se descarga por adelantado porque los servicios de mapas no lo permiten.
+- **Descargar sendero (GPX)** arma en el celular un archivo con los senderos, la quebrada y
+  los 10 lugares, para abrirlo en Organic Maps, OsmAnd o Wikiloc, que funcionan sin señal.
+- Cuando cambies archivos del sitio, sube `VERSION` en `sw.js` (por ejemplo `"v2"`) para
+  que los celulares que ya lo tenían guardado descarguen la versión nueva.
+- En iPhone, Safari puede borrar lo guardado si el sitio no se usa por varias semanas.

@@ -90,3 +90,17 @@ body { background: var(--marfil); }
   .menu > *:not(.menu-cabecera) { margin-left: 20px; margin-right: 20px; }
   .menu-cabecera .logo-marca { max-width: 250px; }
 }
+
+/* Usar sin internet */
+.offline-ayuda { margin: 0 0 14px; font-size: 15px; line-height: 1.55; }
+.offline-botones { display: grid; gap: 10px; }
+.btn-linea {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 18px; text-align: left;
+  border: 1.5px solid var(--bosque); border-radius: 16px; background: #fff; color: var(--bosque); font-weight: 600; font-size: 15px;
+}
+.btn-linea:hover { background: #eef7f1; }
+.btn-linea:disabled { cursor: default; border-color: var(--linea); color: var(--suave); background: #fff; }
+.offline-estado { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--bosque); }
+.offline-estado:empty { display: none; }
+.offline-nota { margin: 10px 0 0; font-size: 13.5px; color: var(--suave); line-height: 1.5; }
+.sin-red { background: rgba(16, 41, 29, .94); animation: none; }
