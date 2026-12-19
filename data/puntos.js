@@ -52,7 +52,7 @@ window.PUNTOS = [
     lat: 7.08444, lng: -73.05189, alt: 1582,
     descripcion:
       "Portón de acceso a la reserva, subiendo el camino hacia el noreste de la casa principal, pasando la piscina. Pide permiso en la hacienda antes de entrar. El sendero a las cascadas arranca al suroeste de la casa.",
-    fotos: [],
+    fotos: ["videos/entrada-1.mp4", "videos/entrada-2.mp4", "fotos/entrada-1.jpg", "fotos/entrada-2.jpg"],
     verificar: false
   },
   {
@@ -63,7 +63,7 @@ window.PUNTOS = [
     lat: 7.08396, lng: -73.05234, alt: 1567,
     descripcion:
       "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de bajar a las cascadas. La entrada queda subiendo el camino, unos 60 m al noreste; el sendero a las cascadas arranca al suroeste de la casa.",
-    fotos: ["videos/casa-1.mp4", "videos/casa-2.mp4", "fotos/casa-1.jpg", "fotos/casa-2.jpg"],
+    fotos: ["videos/casa-1.mp4", "videos/casa-2.mp4", "fotos/casa-3.jpg", "fotos/casa-1.jpg", "fotos/casa-2.jpg", "fotos/casa-4.jpg", "fotos/casa-5.jpg", "fotos/casa-6.jpg", "fotos/casa-7.jpg", "fotos/casa-8.jpg"],
     verificar: false
   },
   {
@@ -74,7 +74,7 @@ window.PUNTOS = [
     lat: 7.08284, lng: -73.05159, alt: 1506,
     descripcion:
       "Zona de glamping de la reserva, en el sendero hacia las cascadas. Uso exclusivo para personas con reserva autorizada. No dejes basura ni restos de comida. Es posible que haya más de una cabaña en esta zona.",
-    fotos: ["videos/glamping-1.mp4", "videos/glamping-2.mp4"],
+    fotos: ["videos/glamping-3.mp4", "videos/glamping-1.mp4", "videos/glamping-2.mp4"],
     verificar: true
   },
   {
