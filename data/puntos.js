@@ -8,6 +8,8 @@
     clic derecho sobre el punto > copiar coordenadas).
   - fotos: rutas a imágenes dentro de la carpeta /fotos. Ejemplo:
       fotos: ["fotos/salto-del-mono-1.jpg", "fotos/salto-del-mono-2.jpg"]
+    Los videos (.mp4) también van en esta lista: se muestran como un GIF,
+    sin sonido, en bucle y sin controles.
     Si la lista está vacía, el mapa muestra "Foto próximamente".
     Si una foto es de otra persona, ponla así para darle crédito:
       fotos: [{ src: "fotos/gallo-1.jpg", autor: "Nombre de quien la tomó" }]
@@ -61,7 +63,7 @@ window.PUNTOS = [
     lat: 7.08396, lng: -73.05234, alt: 1567,
     descripcion:
       "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de bajar a las cascadas. La entrada queda subiendo el camino, unos 60 m al noreste; el sendero a las cascadas arranca al suroeste de la casa.",
-    fotos: [],
+    fotos: ["fotos/casa-1.jpg", "fotos/casa-2.jpg"],
     verificar: false
   },
   {
@@ -83,7 +85,7 @@ window.PUNTOS = [
     lat: 7.081161, lng: -73.051875, alt: 1432,
     descripcion:
       "El sendero se divide. A la derecha (oeste) se baja al Salto del Mono; a la izquierda (este) se llega a las cascadas Adán y Eva y El Paraíso.",
-    fotos: [],
+    fotos: ["fotos/cruce-1.jpg"],
     verificar: false
   },
   {
@@ -105,7 +107,7 @@ window.PUNTOS = [
     lat: 7.08061, lng: -73.05254, alt: 1367,
     descripcion:
       "Cascada sobre la quebrada La Judía, al final de la bajada desde el cruce. Rocas resbaladizas: camina con calzado que agarre bien en el agua.",
-    fotos: [],
+    fotos: ["fotos/mono-1.jpg", "fotos/mono-2.jpg"],
     verificar: false
   },
   {
@@ -116,7 +118,7 @@ window.PUNTOS = [
     lat: 7.08085, lng: -73.05287, alt: 1371,
     descripcion:
       "Cascada pocos metros quebrada abajo del Salto del Mono. Rocas resbalosas: ve con precaución.",
-    fotos: [],
+    fotos: ["fotos/monito-1.jpg", "fotos/monito-2.jpg", "fotos/monito-3.jpg"],
     verificar: false
   },
   {
@@ -127,7 +129,7 @@ window.PUNTOS = [
     lat: 7.08076, lng: -73.05366,
     descripcion:
       "Cascada quebrada abajo del Salto del Monito, a unos 90 m. Su ubicación es una estimación: falta confirmarla con GPS en sitio.",
-    fotos: [],
+    fotos: ["fotos/suenos-1.jpg"],
     verificar: true
   },
   {
@@ -138,7 +140,7 @@ window.PUNTOS = [
     lat: 7.08127, lng: -73.05104, alt: 1425,
     descripcion:
       "Dos caídas de agua que bajan una junto a la otra, de ahí su nombre. Es la cascada más conocida de la reserva.",
-    fotos: [],
+    fotos: ["fotos/adan-eva-1.jpg"],
     verificar: false
   },
   {

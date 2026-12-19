@@ -63,11 +63,31 @@
 
   function texto(el, t) { el.textContent = t; return el; }
 
+  // Fotos y videos. Un video (.mp4 / .webm) se muestra como un GIF:
+  // sin sonido, en bucle, sin controles y sin poder adelantarlo ni atrasarlo.
+  function fuente(f) { return typeof f === "string" ? f : f.src; }
+  function esVideo(src) { return /\.(mp4|webm)$/i.test(src); }
+  function videoGif(src) {
+    var v = document.createElement("video");
+    v.src = src; v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true;
+    v.playsInline = true; v.controls = false; v.preload = "metadata";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("autoplay", ""); v.setAttribute("loop", "");
+    v.setAttribute("disablepictureinpicture", ""); v.setAttribute("disableremoteplayback", "");
+    v.setAttribute("controlslist", "nodownload nofullscreen noplaybackrate noremoteplayback");
+    v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
+    v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.autoplay = false; v.removeAttribute("autoplay"); }
+    else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    return v;
+  }
+
   function cuadro(p, i) {
     var d = document.createElement("div");
     d.className = "cuadro";
     if (p.fotos && p.fotos.length) {
-      var im = document.createElement("img"); im.src = typeof p.fotos[0] === "string" ? p.fotos[0] : p.fotos[0].src; im.alt = ""; d.appendChild(im);
+      var foto = p.fotos.map(fuente).filter(function (x) { return !esVideo(x); })[0];
+      if (foto) { var im = document.createElement("img"); im.src = foto; im.alt = ""; d.appendChild(im); }
+      else d.appendChild(videoGif(fuente(p.fotos[0])));
     }
     var t = document.createElement("div"); t.className = "cuadro-tipo"; t.style.color = COLORES[p.tipo];
     t.innerHTML = ico(ICONOS[p.tipo]);
@@ -212,9 +232,18 @@
     var autores = [];
     if (p.fotos && p.fotos.length) {
       p.fotos.forEach(function (f, k) {
-        var src = typeof f === "string" ? f : f.src;
+        var src = fuente(f);
         var autor = (typeof f === "string" ? "" : f.autor) || window.CREDITO_FOTOS || "";
         if (autor && autores.indexOf(autor) < 0) autores.push(autor);
+        if (esVideo(src)) {
+          var caja = document.createElement("div");
+          caja.className = "foto video";
+          caja.setAttribute("role", "img");
+          caja.setAttribute("aria-label", "Video corto en bucle de " + p.nombre);
+          caja.appendChild(videoGif(src));
+          g.appendChild(caja);
+          return;
+        }
         var b = document.createElement("button");
         b.type = "button"; b.className = "foto";
         b.setAttribute("aria-label", "Ampliar foto " + (k + 1) + " de " + p.nombre);

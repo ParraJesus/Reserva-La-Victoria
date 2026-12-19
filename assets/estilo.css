@@ -173,7 +173,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rotulo::before { display: none; }
 .rotulo-grande { padding: 0; border-radius: 18px; box-shadow: var(--sombra); white-space: normal; width: 280px; overflow: hidden; font-weight: 400; }
 .cuadro { padding: 16px 18px 16px; }
-.cuadro img { display: block; width: calc(100% + 36px); margin: -16px -18px 12px; height: 120px; object-fit: cover; }
+.cuadro img, .cuadro video { display: block; width: calc(100% + 36px); margin: -16px -18px 12px; height: 120px; object-fit: cover; }
 .cuadro-tipo { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .cuadro-tipo .ico { font-size: 18px; }
 .cuadro strong { display: block; font-size: 20px; line-height: 1.2; font-weight: 700; margin: 6px 0 2px; }
@@ -197,7 +197,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 4px; background: var(--fondo-suave); }
 .galeria .foto { flex: 0 0 100%; padding: 0; border: 0; background: none; scroll-snap-align: start; cursor: zoom-in; }
 .galeria.varias .foto { flex-basis: 88%; }
-.galeria img { display: block; width: 100%; height: 250px; object-fit: cover; }
+.galeria img, .galeria video { display: block; width: 100%; height: 250px; object-fit: cover; }
+/* Videos como GIF: no se pueden tocar, adelantar ni atrasar */
+.galeria .video { cursor: default; }
+.galeria video, .cuadro video { pointer-events: none; user-select: none; background: #000; }
+.galeria video::-webkit-media-controls { display: none !important; }
 .galeria.vacia { height: 160px; display: grid; place-items: center; color: #6b7a71; }
 .galeria.vacia div { display: grid; justify-items: center; gap: 6px; font-size: 14px; }
 .galeria.vacia .ico { font-size: 32px; }
@@ -268,7 +272,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .solo-movil { display: grid; }
   .ficha { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 66vh; border-radius: 26px 26px 0 0; z-index: 1200; }
   .ficha.entra { animation-name: sube; }
-  .galeria img { height: 210px; }
+  .galeria img, .galeria video { height: 210px; }
   .capas { bottom: max(20px, env(safe-area-inset-bottom)); padding: 5px; }
   .capas button { padding: 8px 12px; font-size: 14px; gap: 5px; }
   .capas .ico { font-size: 20px; }
