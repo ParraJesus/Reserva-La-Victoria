@@ -31,16 +31,27 @@ window.CARTO_KEY = "cb1_5ric_1_d72b3328f36d9cbf2c5880b3";
 window.CREDITO_FOTOS = "Reserva Natural La Victoria";
 
 /* Enlaces de la hacienda. Deja url: "" para ocultar uno.
-   Agrega aquí el TikTok cuando tengas la dirección. */
+*/
 window.ENLACES = [
   { nombre: "Instagram", url: "https://www.instagram.com/reservanaturallavictoria" },
   { nombre: "Facebook", url: "https://www.facebook.com/ReservaNaturalLaVictoria/" },
-  { nombre: "TikTok", url: "" },
+  { nombre: "TikTok", url: "https://www.tiktok.com/@reservanaturallavictoria" },
   { nombre: "Voluntariado en Worldpackers", url: "https://www.worldpackers.com/locations/reserva-natural-la-victoria" },
   { nombre: "Ruta en Wikiloc", url: "https://es.wikiloc.com/rutas-senderismo/reserva-natural-la-victoria-91970228" }
 ];
 
 window.PUNTOS = [
+  {
+    id: "entrada", rotulo: "right",
+    nombre: "Entrada a la reserva",
+    subtitulo: "Portón de acceso",
+    tipo: "acceso",
+    lat: 7.08444, lng: -73.05189, alt: 1582,
+    descripcion:
+      "Portón de acceso a la reserva, subiendo el camino hacia el noreste de la casa principal, pasando la piscina. Pide permiso en la hacienda antes de entrar. El sendero a las cascadas arranca al suroeste de la casa.",
+    fotos: [],
+    verificar: false
+  },
   {
     id: "casa", rotulo: "right",
     nombre: "Hacienda principal",
@@ -48,20 +59,9 @@ window.PUNTOS = [
     tipo: "lugar",
     lat: 7.08396, lng: -73.05234, alt: 1567,
     descripcion:
-      "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de bajar a las cascadas. La entrada al sendero queda a unos 50 m al sur.",
+      "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de bajar a las cascadas. La entrada queda subiendo el camino, unos 60 m al noreste; el sendero a las cascadas arranca al suroeste de la casa.",
     fotos: [],
     verificar: false
-  },
-  {
-    id: "entrada", sinRotulo: true, rotulo: "bottom",
-    nombre: "Entrada a la reserva",
-    subtitulo: "Inicio del sendero",
-    tipo: "acceso",
-    lat: 7.08354, lng: -73.052676, alt: 1565,
-    descripcion:
-      "Acceso a la zona de cascadas de la reserva. Desde aquí el sendero desciende entre bosque hacia la quebrada La Judía. Pide permiso en la hacienda antes de entrar.",
-    fotos: [],
-    verificar: true
   },
   {
     id: "glamping", rotulo: "right",
@@ -158,8 +158,12 @@ window.PUNTOS = [
    Para trazarlo exacto, graba el recorrido con Wikiloc / Strava / OsmAnd,
    exporta el GPX y reemplaza estas coordenadas. */
 window.SENDEROS = [
+  { nombre: "Entrada → Hacienda", aprox: true, coords: [
+    [7.08444, -73.05189], [7.08434, -73.05188], [7.08426, -73.05196], [7.08417, -73.05208],
+    [7.08407, -73.05218], [7.08399, -73.05227], [7.08396, -73.05234]
+  ]},
   /* GPS de Strava ("Senderismo por la mañana"). */
-  { nombre: "Hacienda → entrada", gps: true, coords: [
+  { nombre: "Hacienda → inicio del sendero", gps: true, coords: [
     [7.08396, -73.05234], [7.084165, -73.052171], [7.08414, -73.052127],
     [7.083902, -73.052303], [7.083972, -73.052403], [7.083978, -73.052475],
     [7.083801, -73.052451], [7.083704, -73.052476], [7.083687, -73.052434],
@@ -168,7 +172,7 @@ window.SENDEROS = [
   ]},
   /* Trazado real: GPS de Strava ("Senderismo por la tarde"), simplificado a 2,5 m.
      El GPX original está en la carpeta rutas, fuera del repositorio. */
-  { nombre: "Entrada → cruce → Adán y Eva / El Paraíso", gps: true, coords: [
+  { nombre: "Inicio del sendero → cruce → Adán y Eva / El Paraíso", gps: true, coords: [
     [7.08354, -73.052676], [7.083527, -73.052399], [7.083477, -73.052204],
     [7.083598, -73.052012], [7.083503, -73.051941], [7.083232, -73.051901],
     [7.08317, -73.051847], [7.08317, -73.05171], [7.083289, -73.05149],
