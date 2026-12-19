@@ -63,7 +63,7 @@ window.PUNTOS = [
     lat: 7.08396, lng: -73.05234, alt: 1567,
     descripcion:
       "Casa principal de la hacienda y punto de partida. Aquí se pide permiso y se recibe a los visitantes antes de bajar a las cascadas. La entrada queda subiendo el camino, unos 60 m al noreste; el sendero a las cascadas arranca al suroeste de la casa.",
-    fotos: ["fotos/casa-1.jpg", "fotos/casa-2.jpg"],
+    fotos: ["videos/casa-1.mp4", "videos/casa-2.mp4", "fotos/casa-1.jpg", "fotos/casa-2.jpg"],
     verificar: false
   },
   {
@@ -74,7 +74,7 @@ window.PUNTOS = [
     lat: 7.08284, lng: -73.05159, alt: 1506,
     descripcion:
       "Zona de glamping de la reserva, en el sendero hacia las cascadas. Uso exclusivo para personas con reserva autorizada. No dejes basura ni restos de comida. Es posible que haya más de una cabaña en esta zona.",
-    fotos: [],
+    fotos: ["videos/glamping-1.mp4", "videos/glamping-2.mp4"],
     verificar: true
   },
   {
@@ -85,7 +85,7 @@ window.PUNTOS = [
     lat: 7.081161, lng: -73.051875, alt: 1432,
     descripcion:
       "El sendero se divide. A la derecha (oeste) se baja al Salto del Mono; a la izquierda (este) se llega a las cascadas Adán y Eva y El Paraíso.",
-    fotos: ["fotos/cruce-1.jpg"],
+    fotos: ["videos/cruce-1.mp4", "videos/cruce-2.mp4", "fotos/cruce-1.jpg"],
     verificar: false
   },
   {
@@ -107,7 +107,7 @@ window.PUNTOS = [
     lat: 7.08061, lng: -73.05254, alt: 1367,
     descripcion:
       "Cascada sobre la quebrada La Judía, al final de la bajada desde el cruce. Rocas resbaladizas: camina con calzado que agarre bien en el agua.",
-    fotos: ["fotos/mono-1.jpg", "fotos/mono-2.jpg"],
+    fotos: ["videos/mono-1.mp4", "videos/mono-2.mp4", "fotos/mono-1.jpg", "fotos/mono-2.jpg"],
     verificar: false
   },
   {
@@ -118,7 +118,7 @@ window.PUNTOS = [
     lat: 7.08085, lng: -73.05287, alt: 1371,
     descripcion:
       "Cascada pocos metros quebrada abajo del Salto del Mono. Rocas resbalosas: ve con precaución.",
-    fotos: ["fotos/monito-1.jpg", "fotos/monito-2.jpg", "fotos/monito-3.jpg"],
+    fotos: ["videos/monito-1.mp4", "videos/monito-2.mp4", "fotos/monito-1.jpg", "fotos/monito-2.jpg", "fotos/monito-3.jpg"],
     verificar: false
   },
   {

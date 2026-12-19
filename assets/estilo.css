@@ -197,7 +197,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 4px; background: var(--fondo-suave); }
 .galeria .foto { flex: 0 0 100%; padding: 0; border: 0; background: none; scroll-snap-align: start; cursor: zoom-in; }
 .galeria.varias .foto { flex-basis: 88%; }
-.galeria img, .galeria video { display: block; width: 100%; height: 250px; object-fit: cover; }
+/* Fotos verticales (4:5), sin tapar toda la ficha */
+.galeria img, .galeria video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: min(62vh, 520px); object-fit: cover; }
 /* Videos como GIF: no se pueden tocar, adelantar ni atrasar */
 .galeria .video { cursor: default; }
 .galeria video, .cuadro video { pointer-events: none; user-select: none; background: #000; }
@@ -272,7 +273,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .solo-movil { display: grid; }
   .ficha { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 66vh; border-radius: 26px 26px 0 0; z-index: 1200; }
   .ficha.entra { animation-name: sube; }
-  .galeria img, .galeria video { height: 210px; }
+  .galeria img, .galeria video { aspect-ratio: 4 / 5; max-height: 50vh; }
+  .galeria.varias .foto { flex-basis: 76%; }
   .capas { bottom: max(20px, env(safe-area-inset-bottom)); padding: 5px; }
   .capas button { padding: 8px 12px; font-size: 14px; gap: 5px; }
   .capas .ico { font-size: 20px; }
