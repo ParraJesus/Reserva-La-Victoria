@@ -33,6 +33,7 @@ window.CREDITO_FOTOS = "Reserva Natural La Victoria";
 /* Enlaces de la hacienda. Deja url: "" para ocultar uno.
 */
 window.ENLACES = [
+  { nombre: "Página web de la reserva", url: "https://reservalavictoria.wixsite.com/reservalavictoria/app-landing-page" },
   { nombre: "Instagram", url: "https://www.instagram.com/reservanaturallavictoria" },
   { nombre: "Facebook", url: "https://www.facebook.com/ReservaNaturalLaVictoria/" },
   { nombre: "TikTok", url: "https://www.tiktok.com/@reservanaturallavictoria" },
