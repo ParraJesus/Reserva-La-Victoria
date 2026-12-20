@@ -71,7 +71,7 @@ window.PUNTOS = [
     nombre: "Glamping",
     subtitulo: "Hospedaje",
     tipo: "lugar",
-    lat: 7.08284, lng: -73.05159, alt: 1506,
+    lat: 7.082508, lng: -73.052184, alt: 1518, // final del ramal del sendero; coincide (4 m) con el GPS de los videos del 20-dic
     descripcion:
       "Glamping de madera con hamaca y vista a la ciudad, sobre el sendero que baja a las cascadas. Un lugar para descansar y escuchar el bosque. Uso exclusivo para huéspedes con reserva; por favor no dejes basura ni restos de comida. Desde aquí hay unos 15 minutos a pie hasta el cruce de senderos.",
     fotos: ["videos/glamping-1.mp4", "videos/glamping-2.mp4"],
@@ -84,19 +84,8 @@ window.PUNTOS = [
     tipo: "acceso",
     lat: 7.081161, lng: -73.051875, alt: 1432,
     descripcion:
-      "Aquí el sendero se divide. La quebrada La Judía baja por seis cascadas, en este orden: El Paraíso, Adán y Eva, la Cascada de los Masajes, el Salto del Mono, el Salto del Monito y la Cascada de los Sueños. A la izquierda (este) llegas a El Paraíso y Adán y Eva. A la derecha (oeste) bajas en unos 20 minutos al Salto del Mono y, siguiendo la quebrada, al Monito y a los Sueños.",
+      "Aquí el sendero se divide. A la derecha (oeste) bajas en unos 20 minutos al Salto del Mono y, siguiendo la quebrada, al Salto del Monito y a la Cascada de los Sueños. A la izquierda (este) llegas a Adán y Eva, El Paraíso y la Cascada de los Masajes. Río abajo, la quebrada La Judía pasa por El Paraíso, Adán y Eva, Masajes, Salto del Mono, Monito y Sueños.",
     fotos: ["videos/cruce-1.mp4", "videos/cruce-2.mp4", "fotos/cruce-1.jpg"],
-    verificar: false
-  },
-  {
-    id: "masajes", rotulo: "right",
-    nombre: "Cascada de los Masajes",
-    subtitulo: "Cascada",
-    tipo: "cascada",
-    lat: 7.0807, lng: -73.05144,
-    descripcion:
-      "Cascada sobre la quebrada La Judía, entre Adán y Eva y el Salto del Mono. Rocas resbaladizas: camina con calma y con calzado que agarre bien en el agua.",
-    fotos: [],
     verificar: false
   },
   {
@@ -126,10 +115,10 @@ window.PUNTOS = [
     nombre: "Cascada de los Sueños",
     subtitulo: "Cascada",
     tipo: "cascada",
-    lat: 7.08076, lng: -73.05366,
+    lat: 7.080775, lng: -73.053307, alt: 1380, // mediana de 6 fotos con GPS (20-dic)
     descripcion:
-      "La última cascada del recorrido, unos 90 m quebrada abajo del Salto del Monito. Un rincón tranquilo para contemplar el agua y el bosque.",
-    fotos: ["fotos/suenos-1.jpg"],
+      "La última cascada del recorrido, unos 50 m quebrada abajo del Salto del Monito. Un rincón tranquilo para contemplar el agua y el bosque.",
+    fotos: ["videos/suenos-1.mp4", "videos/suenos-2.mp4", "fotos/suenos-2.jpg", "fotos/suenos-1.jpg", "fotos/suenos-3.jpg", "fotos/suenos-4.jpg", "fotos/suenos-5.jpg", "fotos/suenos-6.jpg"],
     verificar: false
   },
   {
@@ -137,10 +126,10 @@ window.PUNTOS = [
     nombre: "Adán y Eva",
     subtitulo: "Cascada doble",
     tipo: "cascada",
-    lat: 7.08127, lng: -73.05104, alt: 1425,
+    lat: 7.081161, lng: -73.05085, alt: 1405, // GPS de foto (20-dic)
     descripcion:
       "Dos caídas de agua que bajan una junto a la otra, de ahí su nombre. Es la cascada más conocida de la reserva y queda a pocos pasos de El Paraíso.",
-    fotos: ["fotos/adan-eva-1.jpg"],
+    fotos: ["videos/adan-eva-1.mp4", "fotos/adan-eva-2.jpg", "fotos/adan-eva-1.jpg", "fotos/adan-eva-3.jpg"],
     verificar: false
   },
   {
@@ -148,9 +137,20 @@ window.PUNTOS = [
     nombre: "El Paraíso",
     subtitulo: "Cascada",
     tipo: "cascada",
-    lat: 7.081155, lng: -73.05096, alt: 1423,
+    lat: 7.081064, lng: -73.050686, alt: 1409, // mediana de 2 fotos con GPS (20-dic)
     descripcion:
       "La primera cascada de la quebrada, a pocos metros de Adán y Eva y rodeada de vegetación densa. Disfruta del agua y del silencio sin dejar rastro.",
+    fotos: ["fotos/paraiso-1.jpg", "fotos/paraiso-2.jpg"],
+    verificar: false
+  },
+  {
+    id: "masajes", rotulo: "right",
+    nombre: "Cascada de los Masajes",
+    subtitulo: "Cascada",
+    tipo: "cascada",
+    lat: 7.0807, lng: -73.05144,
+    descripcion:
+      "Cascada sobre la quebrada La Judía, entre Adán y Eva y el Salto del Mono. Rocas resbaladizas: camina con calma y con calzado que agarre bien en el agua.",
     fotos: [],
     verificar: false
   }
@@ -219,7 +219,7 @@ window.SENDEROS = [
     [7.08088, -73.052873], [7.080831, -73.052861], [7.080872, -73.052868]
   ]},
   { nombre: "Monito → Sueños", aprox: true, coords: [
-    [7.08085, -73.05287], [7.08078, -73.05322], [7.08088, -73.05346], [7.08076, -73.05366]
+    [7.08085, -73.05287], [7.08078, -73.05322], [7.080775, -73.053307]
   ]}
 ];
 

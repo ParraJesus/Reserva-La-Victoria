@@ -11,18 +11,19 @@
   --ease: cubic-bezier(.23, 1, .32, 1); /* salida suave: arranca rápido y frena al final */
   --ocre: #FFBE59;
   --cascada: #3B7CDE;
-  --marfil: #FDF7E5;
+  --marfil: #FDF7E5;   /* marfil de marca: detalles y recuadros */
+  --fondo: #FFFEFB;    /* fondo general: casi blanco puro */
   --tinta: #10291d;
   --suave: #4c5f54;
-  --linea: #e9e0c6;
-  --fondo-suave: #f6eed6;
+  --linea: #ebe8e1;
+  --fondo-suave: #f4f2ec;
   --verde: var(--bosque);
   --agua: var(--cascada);
 }
-body { background: var(--marfil); }
+body { background: var(--fondo); }
 
 /* Menú: banda verde con el logo, cuerpo marfil */
-.menu { background: var(--marfil); padding: 0 0 40px; counter-reset: sec; }
+.menu { background: var(--fondo); padding: 0 0 40px; counter-reset: sec; }
 .menu > *:not(.menu-cabecera) { margin-left: 28px; margin-right: 28px; }
 .menu-cabecera {
   display: block; position: relative; background: var(--bosque); color: #fff; padding: 30px 28px 26px; text-align: center;
@@ -71,7 +72,7 @@ body { background: var(--marfil); }
 .cuadro em { color: var(--bosque); }
 
 /* Ficha */
-.ficha { background: var(--marfil); }
+.ficha { background: var(--fondo); }
 .galeria { background: var(--fondo-suave); }
 .etiqueta { font: 700 15px/1.2 var(--ante); letter-spacing: .24em; }
 .ficha h2 { font: 400 36px/1.08 var(--titular); letter-spacing: 0; color: var(--bosque); }
@@ -122,3 +123,39 @@ body { background: var(--marfil); }
 }
 .capas button { transition-property: background, color, transform; }
 .btn-linea, .filtros button { transition: background .2s, border-color .2s, color .2s, transform .15s; transition-timing-function: var(--ease); }
+
+/* Menú sin contenedores: todo se lee como listas con divisores finos */
+.ayuda { background: none; border: 0; padding: 0; border-radius: 0; color: var(--suave); }
+.puntos { gap: 0; }
+.puntos li { border-bottom: 1px solid var(--linea); }
+.puntos li:first-child { border-top: 1px solid var(--linea); }
+.puntos button, .puntos button:hover, .puntos button.activo {
+  background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; padding: 10px 4px; min-height: 62px;
+}
+.puntos button:hover .txt strong { color: var(--bosque-texto); }
+.puntos button.activo { box-shadow: inset 3px 0 0 var(--bosque); padding-left: 12px; }
+.puntos button.activo .txt strong { color: var(--bosque-texto); }
+.avisos { background: none; border: 0; padding: 0; border-radius: 0; gap: 0; }
+.avisos li { border-bottom: 1px solid var(--linea); padding: 12px 0; }
+.avisos li:first-child { border-top: 1px solid var(--linea); }
+.enlaces { gap: 0; }
+.enlaces li { border-bottom: 1px solid var(--linea); }
+.enlaces li:first-child { border-top: 1px solid var(--linea); }
+.enlaces a, .enlaces a:hover { border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; padding: 12px 4px; }
+.enlaces a:hover { color: var(--bosque-texto); }
+.btn-linea { background: none; }
+/* Filtros como pestañas subrayadas (área de toque de 44 px) */
+.filtros { gap: 4px 18px; border-bottom: 1px solid var(--linea); margin-bottom: 0; }
+.filtros button, .filtros button:hover {
+  background: none; border: 0; border-radius: 0; padding: 0 2px; min-height: 44px; color: var(--suave);
+  box-shadow: inset 0 -3px 0 transparent; font-weight: 600;
+}
+.filtros button:hover { color: var(--tinta); }
+.filtros button[aria-pressed="true"] { background: none; color: var(--bosque-texto); box-shadow: inset 0 -3px 0 var(--bosque); }
+.puntos li:first-child { border-top: 0; }
+/* Acciones de "Usar sin internet" como botones de texto con ícono */
+.offline-botones { gap: 0; }
+.btn-linea, .btn-linea:hover, .btn-linea:disabled {
+  border: 0; border-radius: 0; background: none; min-height: 48px; padding: 10px 4px; border-bottom: 1px solid var(--linea);
+}
+.btn-linea:hover { color: var(--bosque-osc); text-decoration: underline; text-underline-offset: 3px; }

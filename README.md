@@ -59,7 +59,7 @@ servidor ni base de datos, y se publica gratis con GitHub Pages.
   ("Agregar a la pantalla de inicio") y que abra sin señal después de abrirlo una vez con
   internet. Se guardan solos: las páginas, los datos, las fotos, Leaflet y las tipografías.
 - Los videos (unos 16 MB) también se guardan solos, en segundo plano, apenas el sitio abre con
-  conexión (wifi o datos). En total son unos 25 MB. El botón **Descargar todo para usar sin
+  conexión (wifi o datos). En total son unos 30 MB. El botón **Descargar todo para usar sin
   internet** muestra el progreso o reintenta si algo faltó. Para que los videos se guarden
   solo con el botón, cambia `VIDEOS_AUTOMATICOS` a `false` en `assets/mapa.js`.
 - Del fondo del mapa (satélite, relieve) solo queda guardado lo que el visitante ya miró
